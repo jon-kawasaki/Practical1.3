@@ -1,8 +1,9 @@
 <nav class="white" role="navigation">
     <div class="nav-wrapper container">
-        <a id="logo-container" href="#" class="brand-logo">Mage2 Admin</a>
+        <a id="logo-container" href="/admin" class="brand-logo">Mage2 Admin</a>
         <ul class="right hide-on-med-and-down">
             @if(Auth::check())
+                <li><a href="/">Front</a></li>
                 <li><a href="/admin/product">Product</a></li>
                 <li><a href="/admin/logout">Logout</a></li>
             @else
@@ -13,6 +14,7 @@
 
         <ul id="nav-mobile" class="side-nav">
             @if(Auth::check())
+                <li><a href="/">Front</a></li>
                 <li><a href="/admin/product">Product</a></li>
             @else
                 <li><a href="/admin/login">Login</a></li>
