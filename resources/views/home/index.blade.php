@@ -9,14 +9,13 @@
                 <div class="col s4">
                     <div class="card">
                         <div class="card-content">
-                            <span class="card-title">{{ $product->title }}</span>
+                            <a href="/product/{{$product->id}}" title="{{ $product->title}}"><span class="card-title">{{ $product->title }}</span></a>
                             <p>I am a very simple card. I am good at containing small bits of information.
                                 I am convenient because I require little markup to use effectively.</p>
                         </div>
                         <div class="card-action">
                             <div class="price"> <strong>{{ $product->price }}</strong></div>
                             <a class="btn btn-primary" href="/add-to-cart/{{ $product->id }}">Add To Cart</a>
-
                         </div>
                     </div>
 
