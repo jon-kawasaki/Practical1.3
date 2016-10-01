@@ -23,7 +23,7 @@ class ConfigurationController extends Controller
     {
         //$categories = Category::orderBy('id','desc')->paginate(10);
 
-        return view('admin.configuration.index')
+        return view('catalog.admin.configuration.index')
             ;
     }
 
@@ -34,9 +34,6 @@ class ConfigurationController extends Controller
      */
     public function store(Request $request)
     {
-        $categoryOptions = $this->_getCategoryOptions();
-        return view('category.create')
-                ->with('categoryOptions', $categoryOptions)
-            ;
+       return $request->all();
     }
 }
