@@ -27,14 +27,4 @@ class ConfigurationController extends Controller
                 ->with('configurations',$configurations)
             ;
     }
-
-    /**
-     * Stora the Catalog Configuration.
-     *
-     * @return \Illuminate\Http\Response
-     */
-    public function store(Request $request)
-    {
-       return $request->all();
-    }
 }
