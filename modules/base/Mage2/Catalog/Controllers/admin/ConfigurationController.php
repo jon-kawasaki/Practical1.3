@@ -23,7 +23,7 @@ class ConfigurationController extends Controller
     public function getConfiguration()
     {
         $configurations = Configuration::all()->pluck('configuration_value','configuration_key');
-        return view('admin.configuration.index')
+        return view('admin.catalog.configuration.index')
                 ->with('configurations',$configurations)
             ;
     }
