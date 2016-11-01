@@ -38,8 +38,10 @@ echo json_encode([
         <script src="//cdn.ckeditor.com/4.5.11/basic/ckeditor.js"></script>
         
         <script type="text/javascript" src="{{ asset('js/app.js') }}"></script>
-        <div class="container-fluid">
+
+
             @include("layouts.admin-nav")
+
             <div class="content-wrapper">
                 <div class="row">
                     <div class="col s12">
@@ -54,7 +56,8 @@ echo json_encode([
                 </div>
                 @yield('content')
             </div>
-        </div>
+
+
 
     </body>
 </html>
