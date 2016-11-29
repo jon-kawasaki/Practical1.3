@@ -58,11 +58,11 @@ class Module extends BaseModule
 
     public function registerAdminMenu()
     {
-        $adminMenu = [
+        $adminMenu = [ 'catalog'  => ['submenu'=> [ 'review' =>[
             'label' => 'Review',
             'route'   => 'admin.review.index',
-        ];
-        AdminMenu::registerMenu($adminMenu);
+        ]]]];
+        AdminMenu::registerMenu('mage2-catalog',$adminMenu);
     }
     
    /**
