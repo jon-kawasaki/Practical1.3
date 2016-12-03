@@ -19,6 +19,7 @@ class HomeController extends Controller
         $featureProducts = $product->getFeaturedProducts();
 
         return view('home.index')
-            ->with('featuredProducts', $featureProducts);
+            //->with('featuredProducts', $featureProducts)
+            ;
     }
 }
