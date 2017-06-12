@@ -59,8 +59,9 @@ class Mage2SaleSchema extends Migration {
 
         OrderStatus::insert([
             ['title' => 'Pending', 'sort_order' => 0],
-            ['title' => 'Processing', 'sort_order' => 1],
-            ['title' => 'Complete', 'sort_order' => 2]
+            ['title' => 'Delivered', 'sort_order' => 1],
+            ['title' => 'Received', 'sort_order' => 2],
+            ['title' => 'Canceled', 'sort_order' => 3],
         ]);
 
 
