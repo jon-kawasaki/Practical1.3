@@ -30,7 +30,7 @@ use Mage2\System\Models\Configuration;
 
 class OrderReturnRequestProduct extends BaseModel
 {
-    protected $fillable = ['order_return_request_id','product_id'];
+    protected $fillable = ['order_return_request_id','product_id','qty'];
 
     public function orderReturnRequest() {
         return $this->belongsTo(OrderReturnRequest::class);
