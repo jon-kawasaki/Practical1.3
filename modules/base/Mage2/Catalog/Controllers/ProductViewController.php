@@ -24,7 +24,7 @@
  */
 namespace Mage2\Catalog\Controllers;
 
-use Mage2\Catalog\Models\Product;
+use Mage2\Product\Models\Product;
 use Mage2\Framework\System\Controllers\Controller;
 
 class ProductViewController extends Controller
