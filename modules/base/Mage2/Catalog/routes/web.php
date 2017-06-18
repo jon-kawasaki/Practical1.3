@@ -36,10 +36,6 @@
  */
 Route::group(['middleware' => ['web', 'adminauth', 'permission'], 'namespace' => "Mage2\Catalog\Controllers\Admin"], function () {
 
-    Route::get('/admin/category/get-datatable-data', ['as' => 'admin.category.data-grid-table.get-data',
-        'uses' => 'CategoryController@getDataGrid'
-    ]);
-    Route::resource('/admin/category', 'CategoryController', ['as' => 'admin']);
 
     Route::get('/admin/review/get-datatable-data', ['as' => 'admin.review.data-grid-table.get-data',
         'uses' => 'ReviewController@getDataGrid'
@@ -60,8 +56,6 @@ Route::group(['middleware' => ['web', 'adminauth', 'permission'], 'namespace' =>
 
 
 Route::group(['middleware' => ['web'], 'namespace' => "Mage2\Catalog\Controllers"], function () {
-
-    Route::get('/category/{slug}', ['as' => 'category.view', 'uses' => 'CategoryViewController@view']);
 
     Route::resource('/review', 'ReviewController');
 

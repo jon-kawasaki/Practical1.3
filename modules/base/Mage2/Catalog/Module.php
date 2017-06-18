@@ -143,11 +143,7 @@ class Module extends BaseModule
             'label' => 'Catalog',
             'route' => '#',
             'submenu' => [
-                'category' => [
-                    'label' => 'Category',
-                    'route' => 'admin.category.index',
-                ]
-                , 'attribute' => [
+                'attribute' => [
                     'label' => 'Attribute',
                     'route' => 'admin.attribute.index',
                 ]
