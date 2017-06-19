@@ -37,10 +37,6 @@
 Route::group(['middleware' => ['web', 'adminauth', 'permission'], 'namespace' => "Mage2\Catalog\Controllers\Admin"], function () {
 
 
-    Route::get('/admin/review/get-datatable-data', ['as' => 'admin.review.data-grid-table.get-data',
-        'uses' => 'ReviewController@getDataGrid'
-    ]);
-    Route::resource('/admin/review', 'ReviewController', ['as' => 'admin']);
 
     Route::post('/admin/product/attribute-panel', ['as' => 'admin.product-attribute.get-attribute', 'uses' => 'ProductController@getAttribute']);
 
@@ -56,8 +52,5 @@ Route::group(['middleware' => ['web', 'adminauth', 'permission'], 'namespace' =>
 
 
 Route::group(['middleware' => ['web'], 'namespace' => "Mage2\Catalog\Controllers"], function () {
-
-    Route::resource('/review', 'ReviewController');
-
 
 });

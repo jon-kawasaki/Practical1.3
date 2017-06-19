@@ -147,10 +147,6 @@ class Module extends BaseModule
                     'label' => 'Attribute',
                     'route' => 'admin.attribute.index',
                 ]
-                , 'review' => [
-                    'label' => 'Review',
-                    'route' => 'admin.review.index',
-                ]
             ]
         ]];
         AdminMenu::registerMenu('mage2-catalog', $adminUserMenu);
