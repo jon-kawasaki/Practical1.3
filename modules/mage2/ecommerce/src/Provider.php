@@ -26,7 +26,7 @@ namespace Mage2\Ecommerce;
 
 use Illuminate\Support\ServiceProvider;
 
-class Module extends ServiceProvider
+class Provider extends ServiceProvider
 {
 
 
@@ -38,7 +38,7 @@ class Module extends ServiceProvider
     public function boot()
     {
 
-
+        $this->registerResources();
     }
 
     /**
@@ -52,5 +52,13 @@ class Module extends ServiceProvider
     }
 
 
+
+    protected function registerResources() {
+
+        $this->loadRoutesFrom(__DIR__.'/../routes/web.php');
+        $this->loadMigrationsFrom(__DIR__.'/../database/migrations');
+        $this->loadTranslationsFrom(__DIR__.'/../resources/lang', 'mage2-ecommerce');
+        $this->loadViewsFrom(__DIR__.'/../resources/views', 'mage2-ecommerce');
+    }
 
 }
