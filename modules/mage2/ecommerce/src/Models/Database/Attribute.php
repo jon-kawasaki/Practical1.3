@@ -34,6 +34,11 @@ class Attribute extends BaseModel
         return $this->hasMany(AttributeDropdownOption::class);
     }
 
+    public function attributeGroup()
+    {
+        return $this->hasMany(AttributeGroup::class,'attribute_group_attribute_pivot');
+    }
+
 }
 
 
