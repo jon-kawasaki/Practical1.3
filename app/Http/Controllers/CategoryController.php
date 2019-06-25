@@ -7,7 +7,6 @@ use AvoRed\Framework\Database\Contracts\CategoryModelInterface;
 
 class CategoryController extends Controller
 {
-
     /**
      * @var \AvoRed\Framework\Database\Repository\CategoryRepository
      */
@@ -28,9 +27,8 @@ class CategoryController extends Controller
     public function show($slug)
     {
         $category = $this->categoryRepository->findBySlug($slug);
-        $categories = $this->categoryRepository->all();
+        
         return view('category.show')
-            ->with('category', $category)
-            ->with('categories', $categories);
+            ->with('category', $category);
     }
 }
