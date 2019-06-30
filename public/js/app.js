@@ -66336,7 +66336,9 @@ __webpack_require__.r(__webpack_exports__);
       form: this.$form.createForm(this),
       submitStatus: false,
       newAccount: false,
-      useDifferentBillingAddress: false
+      useDifferentBillingAddress: false,
+      paymentOption: '',
+      shippingOption: ''
     };
   },
   methods: {
@@ -66356,6 +66358,12 @@ __webpack_require__.r(__webpack_exports__);
     },
     useDifferentBillingAddressSwitchChange: function useDifferentBillingAddressSwitchChange(val) {
       this.useDifferentBillingAddress = !val;
+    },
+    handlePaymentChange: function handlePaymentChange(e, val) {
+      this.paymentOption = val;
+    },
+    handleShippingChange: function handleShippingChange(e, val) {
+      this.shippingOption = val;
     }
   }
 });
