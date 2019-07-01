@@ -69012,6 +69012,8 @@ __webpack_require__.r(__webpack_exports__);
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
+/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! axios */ "./node_modules/axios/index.js");
+/* harmony import */ var axios__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(axios__WEBPACK_IMPORTED_MODULE_0__);
 var columns = [{
   title: 'Payment Options',
   dataIndex: 'payment_option',
@@ -69034,18 +69036,45 @@ var columns = [{
     customRender: 'action'
   },
   sorter: false,
-  width: "10%"
+  width: "20%"
 }];
+
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: ['baseUrl'],
   data: function data() {
     return {
-      columns: columns
+      columns: columns,
+      changeStatusId: null
     };
   },
   methods: {
     getShowUrl: function getShowUrl(record) {
       return this.baseUrl + '/order/' + record.id;
+    },
+    changeStatusDropdown: function changeStatusDropdown(val) {
+      this.changeStatusId = val;
+    },
+    onChangeStatus: function onChangeStatus(record) {
+      var data = {
+        order_status_id: this.changeStatusId
+      };
+      var url = this.baseUrl + '/order-change-status/' + record.id;
+      var app = this;
+      axios__WEBPACK_IMPORTED_MODULE_0___default.a.post(url, data).then(function (response) {
+        if (response.data.success === true) {
+          app.$notification.success({
+            key: 'order.delete.success',
+            message: response.data.message
+          });
+        }
+
+        window.location.reload();
+      })["catch"](function (errors) {
+        app.$notification.error({
+          key: 'order.delete.error',
+          message: errors.message
+        });
+      });
     }
   }
 });
