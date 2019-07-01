@@ -66338,7 +66338,9 @@ __webpack_require__.r(__webpack_exports__);
       newAccount: false,
       useDifferentBillingAddress: false,
       paymentOption: '',
-      shippingOption: ''
+      shippingOption: '',
+      shippingCountry: 0,
+      billingCountry: 0
     };
   },
   methods: {
@@ -66348,11 +66350,15 @@ __webpack_require__.r(__webpack_exports__);
       this.submitStatus = true;
       this.form.validateFields(function (err, values) {
         if (err) {
-          _this.handleSubmit = false;
+          _this.submitStatus = false;
           e.preventDefault();
         }
       });
     },
+    shippingCountryOptionChange: function shippingCountryOptionChange(val) {
+      this.shippingCountry = val;
+    },
+    billingCountryOptionChange: function billingCountryOptionChange(val) {},
     newAccountSwitchChange: function newAccountSwitchChange(val) {
       this.newAccount = val;
     },
@@ -66388,6 +66394,54 @@ __webpack_require__.r(__webpack_exports__);
   methods: {
     changeQty: function changeQty(value) {
       this.qty = value;
+    }
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/components/account/order/OrderTable.vue?vue&type=script&lang=js&":
+/*!********************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/components/account/order/OrderTable.vue?vue&type=script&lang=js& ***!
+  \********************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+var columns = [{
+  title: 'Payment Options',
+  dataIndex: 'payment_option',
+  key: 'payment_option',
+  sorter: true
+}, {
+  title: 'Shipping Options',
+  dataIndex: 'shipping_option',
+  key: 'shipping_option',
+  sorter: true
+}, {
+  title: 'Status',
+  dataIndex: 'order_status_id',
+  key: 'order_status_id',
+  sorter: true
+}, {
+  title: 'Action',
+  key: 'action',
+  scopedSlots: {
+    customRender: 'action'
+  },
+  sorter: false,
+  width: "10%"
+}];
+/* harmony default export */ __webpack_exports__["default"] = ({
+  data: function data() {
+    return {
+      columns: columns
+    };
+  },
+  methods: {
+    getShowUrl: function getShowUrl(record) {
+      return '/account/order/' + record.id;
     }
   }
 });
@@ -127898,6 +127952,56 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./resources/components/account/order/OrderTable.vue":
+/*!***********************************************************!*\
+  !*** ./resources/components/account/order/OrderTable.vue ***!
+  \***********************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _OrderTable_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./OrderTable.vue?vue&type=script&lang=js& */ "./resources/components/account/order/OrderTable.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+var render, staticRenderFns
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_1__["default"])(
+  _OrderTable_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"],
+  render,
+  staticRenderFns,
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "resources/components/account/order/OrderTable.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./resources/components/account/order/OrderTable.vue?vue&type=script&lang=js&":
+/*!************************************************************************************!*\
+  !*** ./resources/components/account/order/OrderTable.vue?vue&type=script&lang=js& ***!
+  \************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_OrderTable_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../node_modules/babel-loader/lib??ref--4-0!../../../../node_modules/vue-loader/lib??vue-loader-options!./OrderTable.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/components/account/order/OrderTable.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_OrderTable_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
 /***/ "./resources/components/address/AddressSave.vue":
 /*!******************************************************!*\
   !*** ./resources/components/address/AddressSave.vue ***!
@@ -128127,6 +128231,7 @@ Vue.use(ant_design_vue__WEBPACK_IMPORTED_MODULE_0__["default"]); // const files 
 // files.keys().map(key => Vue.component(key.split('/').pop().split('.')[0], files(key).default));
 
 Vue.component('address-save', __webpack_require__(/*! ../components/address/AddressSave.vue */ "./resources/components/address/AddressSave.vue")["default"]);
+Vue.component('user-order-table', __webpack_require__(/*! ../components/account/order/OrderTable.vue */ "./resources/components/account/order/OrderTable.vue")["default"]);
 Vue.component('product-page', __webpack_require__(/*! ../components/ProductPage.vue */ "./resources/components/ProductPage.vue")["default"]);
 Vue.component('checkout-page', __webpack_require__(/*! ../components/CheckoutPage.vue */ "./resources/components/CheckoutPage.vue")["default"]);
 Vue.component('avored-layout', __webpack_require__(/*! ../components/layout/Layout.vue */ "./resources/components/layout/Layout.vue")["default"]);
