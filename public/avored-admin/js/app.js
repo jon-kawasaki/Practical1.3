@@ -68517,7 +68517,7 @@ __webpack_require__.r(__webpack_exports__);
       this.type = this.product.type;
       this.description = this.product.description;
       this.productProperties.forEach(function (record) {
-        _this.property[record.id] = record.property_value;
+        _this.property[record.id] = record.product_value.value;
       });
       this.product.images.forEach(function (record) {
         _this.productImages.push(record);
@@ -68621,6 +68621,7 @@ var id = 0;
     return {
       propertyForm: this.$form.createForm(this),
       use_for_all_products: 0,
+      use_for_category_filter: 0,
       is_visible_frontend: 0,
       data_type: '',
       field_type: '',
@@ -68652,6 +68653,13 @@ var id = 0;
         this.use_for_all_products = 1;
       } else {
         this.use_for_all_products = 0;
+      }
+    },
+    useForCategoryFilterSwitchChange: function useForCategoryFilterSwitchChange(val) {
+      if (val) {
+        this.use_for_category_filter = 1;
+      } else {
+        this.use_for_category_filter = 0;
       }
     },
     isVisibleInFrontendSwitchChange: function isVisibleInFrontendSwitchChange(val) {
