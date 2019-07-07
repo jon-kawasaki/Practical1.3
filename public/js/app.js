@@ -66394,15 +66394,11 @@ __webpack_require__.r(__webpack_exports__);
 
         if (lodash_isNil__WEBPACK_IMPORTED_MODULE_0___default()(this.filter[arraySlug])) {
           this.filter[arraySlug] = [];
-        } //console.log(querystring, 'herre');
-
+        }
 
         this.filter[arraySlug].push(filterValue);
-
-        if (this.filter[arraySlug].length > 1) {
-          var url = this.currentUrl + '?' + querystring__WEBPACK_IMPORTED_MODULE_1___default.a.stringify(this.filter);
-          location = url;
-        }
+        var url = this.currentUrl + '?' + querystring__WEBPACK_IMPORTED_MODULE_1___default.a.stringify(this.filter);
+        location = url;
       } else {
         console.log('un checked box');
       }
