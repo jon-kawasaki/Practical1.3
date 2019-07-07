@@ -66397,11 +66397,22 @@ __webpack_require__.r(__webpack_exports__);
         }
 
         this.filter[arraySlug].push(filterValue);
-        var url = this.currentUrl + '?' + querystring__WEBPACK_IMPORTED_MODULE_1___default.a.stringify(this.filter);
-        location = url;
       } else {
-        console.log('un checked box');
+        if (type === 'PROPERTY') {
+          var arraySlug = 'p___' + filterSlug + '[]';
+        }
+
+        if (lodash_isNil__WEBPACK_IMPORTED_MODULE_0___default()(this.filter[arraySlug])) {
+          this.filter[arraySlug] = [];
+        }
+
+        var index = this.filter[arraySlug].findIndex(function (ele) {
+          return ele === filterValue;
+        });
+        this.filter[arraySlug].splice(index, 1);
       }
+
+      location = this.currentUrl + '?' + querystring__WEBPACK_IMPORTED_MODULE_1___default.a.stringify(this.filter);
     }
   },
   mounted: function mounted() {
