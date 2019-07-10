@@ -11,26 +11,19 @@ namespace AspnetRun.Core.Entities
         public Address BillingAddress { get; set; }
         public int ShippingAddressId { get; set; }
         public Address ShippingAddress { get; set; }
-        public PaymentMethod PaymentMethod { get; set; }
         public OrderStatus Status { get; set; }
         public decimal GrandTotal { get; set; }
 
         public List<OrderItem> Items { get; set; } = new List<OrderItem>();
+
+        // n-n relationships
+        public IList<OrderPaymentAssociation> Payments { get; set; } = new List<OrderPaymentAssociation>();
     }
 
     public enum OrderStatus
     {
-        Progress = 1,
-        OnShipping = 2,
-        Finished = 3
-    }
-
-    public enum PaymentMethod
-    {
-        Check = 1,
-        BankTransfer = 2,
-        Cash = 3,
-        Paypal = 4,
-        Payoneer = 5
+        Draft = 1,
+        Canceled = 2,
+        Closed = 3
     }
 }
