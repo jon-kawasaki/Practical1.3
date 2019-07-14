@@ -68425,14 +68425,43 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
+var columns = [{
+  dataIndex: 'name',
+  key: 'name',
+  title: 'Name',
+  scopedSlots: {
+    customRender: 'name'
+  }
+}, {
+  title: 'Price',
+  dataIndex: 'price',
+  key: 'price',
+  scopedSlots: {
+    customRender: 'price'
+  }
+}, {
+  title: 'Qty',
+  dataIndex: 'qty',
+  key: 'qty',
+  scopedSlots: {
+    customRender: 'qty'
+  }
+}, {
+  title: 'Action',
+  key: 'action',
+  scopedSlots: {
+    customRender: 'action'
+  }
+}];
 /* harmony default export */ __webpack_exports__["default"] = ({
-  props: ['product', 'baseUrl', 'productProperties'],
+  props: ['product', 'baseUrl', 'productProperties', 'productAttributes', 'productVariations'],
   components: {
     'quil-editor': vue_quill_editor__WEBPACK_IMPORTED_MODULE_2__["quillEditor"]
   },
   data: function data() {
     return {
       productForm: this.$form.createForm(this),
+      variationForm: this.$form.createForm(this),
       type: null,
       description: null,
       status: 0,
@@ -68440,15 +68469,100 @@ __webpack_require__.r(__webpack_exports__);
       is_taxable: 0,
       categories: [],
       property: {},
-      productImages: []
+      productImages: [],
+      columns: columns,
+      variationModelVisible: false,
+      variationFields: ['id', 'name', 'slug', 'barcode', 'sku', 'qty', 'price', 'weight', 'length', 'width', 'height']
     };
   },
+  computed: {
+    // a computed getter
+    productAttributeIds: function productAttributeIds() {
+      var ids = [];
+      this.productAttributes.forEach(function (element) {
+        ids.push(element.id);
+      });
+      return ids;
+    }
+  },
   methods: {
+    clickVariationSave: function clickVariationSave(e) {
+      var _this = this;
+
+      this.variationForm.validateFields(function (err, data) {
+        if (lodash_isNil__WEBPACK_IMPORTED_MODULE_0___default()(err)) {
+          var url = _this.baseUrl + '/variation/' + _this.product.id + '/save-variation';
+          var app = _this;
+          axios__WEBPACK_IMPORTED_MODULE_3___default.a.post(url, data).then(function (res) {
+            if (res.data.success) {
+              app.$notification.success({
+                key: 'product.save.variation.success',
+                message: res.data.message
+              });
+              window.location.reload();
+            } else {
+              alert('there is an error');
+            }
+          });
+        }
+      });
+    },
+    deleteVariation: function deleteVariation(model) {
+      var url = this.baseUrl + '/variation/' + model.variation_id;
+      var app = this;
+      axios__WEBPACK_IMPORTED_MODULE_3___default.a["delete"](url).then(function (res) {
+        if (res.data.success) {
+          app.$notification.success({
+            key: 'product.delete.variation.success',
+            message: res.data.message
+          });
+          window.location.reload();
+        } else {
+          alert('there is an error');
+        }
+      });
+    },
+    showVariationModel: function showVariationModel(model) {
+      var _this2 = this;
+
+      this.variationModelVisible = true;
+      var variationModel = model.variationModel;
+      this.variationFields.forEach(function (field) {
+        _this2.variationForm.getFieldDecorator(field, {
+          initialValue: variationModel[field]
+        });
+      });
+    },
     handleSubmit: function handleSubmit(e) {
       this.productForm.validateFields(function (err, values) {
         if (err !== null) {
           e.preventDefault();
         }
+      });
+    },
+    handleVariationBtnClick: function handleVariationBtnClick(e) {
+      var data = {
+        attributes: this.productAttribute
+      };
+      var url = this.baseUrl + '/variation/' + this.product.id + '/create-variation';
+      var app = this;
+      axios__WEBPACK_IMPORTED_MODULE_3___default.a.post(url, data).then(function (res) {
+        if (res.success) {
+          app.$notification.success({
+            key: 'product.create.variation.success',
+            message: res.message
+          });
+          window.location.reload();
+        } else {
+          alert('there is an error');
+        }
+      });
+    },
+    changeVariation: function changeVariation(values) {
+      this.productAttribute = [];
+      var app = this;
+      values.forEach(function (val) {
+        return app.productAttribute.push(val);
       });
     },
     handlePropertyChange: function handlePropertyChange(id, val) {
@@ -68511,16 +68625,16 @@ __webpack_require__.r(__webpack_exports__);
     }
   },
   mounted: function mounted() {
-    var _this = this;
+    var _this3 = this;
 
     if (!lodash_isNil__WEBPACK_IMPORTED_MODULE_0___default()(this.product)) {
       this.type = this.product.type;
       this.description = this.product.description;
       this.productProperties.forEach(function (record) {
-        _this.property[record.id] = record.product_value.value;
+        _this3.property[record.id] = record.product_value.value;
       });
       this.product.images.forEach(function (record) {
-        _this.productImages.push(record);
+        _this3.productImages.push(record);
       });
     }
   }
