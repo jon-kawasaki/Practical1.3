@@ -68470,20 +68470,11 @@ var columns = [{
       categories: [],
       property: {},
       productImages: [],
+      attributeIds: [],
       columns: columns,
       variationModelVisible: false,
       variationFields: ['id', 'name', 'slug', 'barcode', 'sku', 'qty', 'price', 'weight', 'length', 'width', 'height']
     };
-  },
-  computed: {
-    // a computed getter
-    productAttributeIds: function productAttributeIds() {
-      var ids = [];
-      this.productAttributes.forEach(function (element) {
-        ids.push(element.id);
-      });
-      return ids;
-    }
   },
   methods: {
     clickVariationSave: function clickVariationSave(e) {
@@ -68542,15 +68533,15 @@ var columns = [{
     },
     handleVariationBtnClick: function handleVariationBtnClick(e) {
       var data = {
-        attributes: this.productAttribute
+        attributes: this.attributeIds
       };
       var url = this.baseUrl + '/variation/' + this.product.id + '/create-variation';
       var app = this;
       axios__WEBPACK_IMPORTED_MODULE_3___default.a.post(url, data).then(function (res) {
-        if (res.success) {
+        if (res.data.success) {
           app.$notification.success({
             key: 'product.create.variation.success',
-            message: res.message
+            message: res.data.message
           });
           window.location.reload();
         } else {
@@ -68559,10 +68550,9 @@ var columns = [{
       });
     },
     changeVariation: function changeVariation(values) {
-      this.productAttribute = [];
       var app = this;
       values.forEach(function (val) {
-        return app.productAttribute.push(val);
+        app.attributeIds.push(val);
       });
     },
     handlePropertyChange: function handlePropertyChange(id, val) {
@@ -68632,6 +68622,9 @@ var columns = [{
       this.description = this.product.description;
       this.productProperties.forEach(function (record) {
         _this3.property[record.id] = record.product_value.value;
+      });
+      this.productAttributes.forEach(function (record) {
+        _this3.attributeIds.push(record.id);
       });
       this.product.images.forEach(function (record) {
         _this3.productImages.push(record);

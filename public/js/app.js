@@ -66392,6 +66392,10 @@ __webpack_require__.r(__webpack_exports__);
           var arraySlug = 'p___' + filterSlug + '[]';
         }
 
+        if (type === 'ATTRIBUTE') {
+          var arraySlug = 'a___' + filterSlug + '[]';
+        }
+
         if (lodash_isNil__WEBPACK_IMPORTED_MODULE_0___default()(this.filter[arraySlug])) {
           this.filter[arraySlug] = [];
         }
@@ -66400,6 +66404,10 @@ __webpack_require__.r(__webpack_exports__);
       } else {
         if (type === 'PROPERTY') {
           var arraySlug = 'p___' + filterSlug + '[]';
+        }
+
+        if (type === 'ATTRIBUTE') {
+          var arraySlug = 'a___' + filterSlug + '[]';
         }
 
         if (lodash_isNil__WEBPACK_IMPORTED_MODULE_0___default()(this.filter[arraySlug])) {
