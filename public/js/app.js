@@ -66500,15 +66500,27 @@ __webpack_require__.r(__webpack_exports__);
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
+/* harmony import */ var lodash_isNil__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! lodash/isNil */ "./node_modules/lodash/isNil.js");
+/* harmony import */ var lodash_isNil__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(lodash_isNil__WEBPACK_IMPORTED_MODULE_0__);
+
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
     return {
-      qty: 1
+      qty: 1,
+      attributes: {}
     };
   },
   methods: {
     changeQty: function changeQty(value) {
       this.qty = value;
+    },
+    changeAttributeVariable: function changeAttributeVariable(value) {
+      if (lodash_isNil__WEBPACK_IMPORTED_MODULE_0___default()(this.attributes['attribute_value_id'])) {
+        this.attributes['attribute_value_id'] = [];
+      }
+
+      this.attributes['attribute_value_id'].push(value);
+      console.log(value);
     }
   }
 });
