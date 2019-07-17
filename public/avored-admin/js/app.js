@@ -68064,80 +68064,6 @@ function mergeFn (a, b) {
 
 /***/ }),
 
-/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./vendor/avored/framework/resources/components/catalog/attribute/AttributeIndex.vue?vue&type=script&lang=js&":
-/*!****************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./vendor/avored/framework/resources/components/catalog/attribute/AttributeIndex.vue?vue&type=script&lang=js& ***!
-  \****************************************************************************************************************************************************************************************************************/
-/*! exports provided: default */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-var columns = [{
-  title: 'Name',
-  dataIndex: 'name',
-  key: 'name',
-  sorter: true
-}, {
-  title: 'Slug',
-  dataIndex: 'slug',
-  key: 'slug',
-  sorter: true
-}, {
-  title: 'Action',
-  key: 'action',
-  scopedSlots: {
-    customRender: 'action'
-  },
-  sorter: false,
-  width: "10%"
-}];
-/* harmony default export */ __webpack_exports__["default"] = ({
-  props: ['baseUrl'],
-  data: function data() {
-    return {
-      columns: columns
-    };
-  },
-  methods: {
-    getEditUrl: function getEditUrl(record) {
-      return this.baseUrl + '/attribute/' + record.id + '/edit';
-    },
-    getDeleteUrl: function getDeleteUrl(record) {
-      return this.baseUrl + '/attribute/' + record.id;
-    },
-    deleteAttribute: function deleteAttribute(record) {
-      var url = this.baseUrl + '/attribute/' + record.id;
-      var app = this;
-      this.$confirm({
-        title: 'Do you Want to delete ' + record.name + ' attribute?',
-        okType: 'danger',
-        onOk: function onOk() {
-          axios["delete"](url).then(function (response) {
-            if (response.data.success === true) {
-              app.$notification.error({
-                key: 'attribute.delete.success',
-                message: response.data.message
-              });
-            }
-
-            window.location.reload();
-          })["catch"](function (errors) {
-            app.$notification.error({
-              key: 'attribute.delete.error',
-              message: errors.message
-            });
-          });
-        },
-        onCancel: function onCancel() {// Do nothing
-        }
-      });
-    }
-  }
-});
-
-/***/ }),
-
 /***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./vendor/avored/framework/resources/components/catalog/attribute/AttributeSave.vue?vue&type=script&lang=js&":
 /*!***************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./vendor/avored/framework/resources/components/catalog/attribute/AttributeSave.vue?vue&type=script&lang=js& ***!
@@ -68214,15 +68140,18 @@ var id = 0;
 
 /***/ }),
 
-/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./vendor/avored/framework/resources/components/catalog/category/CategoryIndex.vue?vue&type=script&lang=js&":
-/*!**************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./vendor/avored/framework/resources/components/catalog/category/CategoryIndex.vue?vue&type=script&lang=js& ***!
-  \**************************************************************************************************************************************************************************************************************/
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./vendor/avored/framework/resources/components/catalog/attribute/AttributeTable.vue?vue&type=script&lang=js&":
+/*!****************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./vendor/avored/framework/resources/components/catalog/attribute/AttributeTable.vue?vue&type=script&lang=js& ***!
+  \****************************************************************************************************************************************************************************************************************/
 /*! exports provided: default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
+/* harmony import */ var lodash_isNil__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! lodash/isNil */ "./node_modules/lodash/isNil.js");
+/* harmony import */ var lodash_isNil__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(lodash_isNil__WEBPACK_IMPORTED_MODULE_0__);
+
 var columns = [{
   title: 'Name',
   dataIndex: 'name',
@@ -68234,11 +68163,6 @@ var columns = [{
   key: 'slug',
   sorter: true
 }, {
-  title: 'Meta Title',
-  dataIndex: 'meta_title',
-  key: 'meta_title',
-  sorter: true
-}, {
   title: 'Action',
   key: 'action',
   scopedSlots: {
@@ -68248,30 +68172,56 @@ var columns = [{
   width: "10%"
 }];
 /* harmony default export */ __webpack_exports__["default"] = ({
-  props: ['baseUrl'],
+  props: ['baseUrl', 'attributes'],
   data: function data() {
     return {
       columns: columns
     };
   },
   methods: {
+    handleTableChange: function handleTableChange(pagination, filters, sorter) {
+      this.attributes.sort(function (a, b) {
+        var columnKey = sorter.columnKey;
+        var order = sorter.order;
+
+        if (lodash_isNil__WEBPACK_IMPORTED_MODULE_0___default()(a[columnKey])) {
+          a[columnKey] = '';
+        }
+
+        if (lodash_isNil__WEBPACK_IMPORTED_MODULE_0___default()(b[columnKey])) {
+          b[columnKey] = '';
+        }
+
+        if (order === 'ascend') {
+          if (a[columnKey] < b[columnKey]) return -1;
+          if (a[columnKey] > b[columnKey]) return 1;
+        }
+
+        if (order === 'descend') {
+          if (a[columnKey] > b[columnKey]) return -1;
+          if (a[columnKey] < b[columnKey]) return 1;
+        }
+
+        return 0;
+      });
+    },
     getEditUrl: function getEditUrl(record) {
-      return this.baseUrl + '/category/' + record.id + '/edit';
+      return this.baseUrl + '/attribute/' + record.id + '/edit';
     },
     getDeleteUrl: function getDeleteUrl(record) {
-      return this.baseUrl + '/category/' + record.id;
+      return this.baseUrl + '/attribute/' + record.id;
     },
-    deleteCategory: function deleteCategory(record) {
-      var url = this.baseUrl + '/category/' + record.id;
+    deleteAttribute: function deleteAttribute(record) {
+      var url = this.baseUrl + '/attribute/' + record.id;
       var app = this;
       this.$confirm({
-        title: 'Do you Want to delete ' + record.name + ' category?',
+        title: 'Do you Want to delete ' + record.name + ' attribute?',
         okType: 'danger',
         onOk: function onOk() {
           axios["delete"](url).then(function (response) {
             if (response.data.success === true) {
               app.$notification.error({
-                key: 'category.delete.success',
+                key: 'attribute.delete.success',
                 message: response.data.message
               });
             }
@@ -68279,7 +68229,7 @@ var columns = [{
             window.location.reload();
           })["catch"](function (errors) {
             app.$notification.error({
-              key: 'category.delete.error',
+              key: 'attribute.delete.error',
               message: errors.message
             });
           });
@@ -68319,6 +68269,114 @@ __webpack_require__.r(__webpack_exports__);
     },
     cancelCategory: function cancelCategory() {
       window.location = this.baseUrl + '/category';
+    }
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./vendor/avored/framework/resources/components/catalog/category/CategoryTable.vue?vue&type=script&lang=js&":
+/*!**************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./vendor/avored/framework/resources/components/catalog/category/CategoryTable.vue?vue&type=script&lang=js& ***!
+  \**************************************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var lodash_isNil__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! lodash/isNil */ "./node_modules/lodash/isNil.js");
+/* harmony import */ var lodash_isNil__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(lodash_isNil__WEBPACK_IMPORTED_MODULE_0__);
+
+var columns = [{
+  title: 'Name',
+  dataIndex: 'name',
+  key: 'name',
+  sorter: true
+}, {
+  title: 'Slug',
+  dataIndex: 'slug',
+  key: 'slug',
+  sorter: true
+}, {
+  title: 'Meta Title',
+  dataIndex: 'meta_title',
+  key: 'meta_title',
+  sorter: true
+}, {
+  title: 'Action',
+  key: 'action',
+  scopedSlots: {
+    customRender: 'action'
+  },
+  sorter: false,
+  width: "10%"
+}];
+/* harmony default export */ __webpack_exports__["default"] = ({
+  props: ['baseUrl', 'categoryData'],
+  data: function data() {
+    return {
+      columns: columns
+    };
+  },
+  methods: {
+    handleTableChange: function handleTableChange(pagination, filters, sorter) {
+      this.categoryData.sort(function (a, b) {
+        var columnKey = sorter.columnKey;
+        var order = sorter.order;
+
+        if (lodash_isNil__WEBPACK_IMPORTED_MODULE_0___default()(a[columnKey])) {
+          a[columnKey] = '';
+        }
+
+        if (lodash_isNil__WEBPACK_IMPORTED_MODULE_0___default()(b[columnKey])) {
+          b[columnKey] = '';
+        }
+
+        if (order === 'ascend') {
+          if (a[columnKey] < b[columnKey]) return -1;
+          if (a[columnKey] > b[columnKey]) return 1;
+        }
+
+        if (order === 'descend') {
+          if (a[columnKey] > b[columnKey]) return -1;
+          if (a[columnKey] < b[columnKey]) return 1;
+        }
+
+        return 0;
+      });
+    },
+    getEditUrl: function getEditUrl(record) {
+      return this.baseUrl + '/category/' + record.id + '/edit';
+    },
+    getDeleteUrl: function getDeleteUrl(record) {
+      return this.baseUrl + '/category/' + record.id;
+    },
+    deleteCategory: function deleteCategory(record) {
+      var url = this.baseUrl + '/category/' + record.id;
+      var app = this;
+      this.$confirm({
+        title: 'Do you Want to delete ' + record.name + ' category?',
+        okType: 'danger',
+        onOk: function onOk() {
+          axios["delete"](url).then(function (response) {
+            if (response.data.success === true) {
+              app.$notification.error({
+                key: 'category.delete.success',
+                message: response.data.message
+              });
+            }
+
+            window.location.reload();
+          })["catch"](function (errors) {
+            app.$notification.error({
+              key: 'category.delete.error',
+              message: errors.message
+            });
+          });
+        },
+        onCancel: function onCancel() {// Do nothing
+        }
+      });
     }
   }
 });
@@ -68425,14 +68483,43 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
+var columns = [{
+  dataIndex: 'name',
+  key: 'name',
+  title: 'Name',
+  scopedSlots: {
+    customRender: 'name'
+  }
+}, {
+  title: 'Price',
+  dataIndex: 'price',
+  key: 'price',
+  scopedSlots: {
+    customRender: 'price'
+  }
+}, {
+  title: 'Qty',
+  dataIndex: 'qty',
+  key: 'qty',
+  scopedSlots: {
+    customRender: 'qty'
+  }
+}, {
+  title: 'Action',
+  key: 'action',
+  scopedSlots: {
+    customRender: 'action'
+  }
+}];
 /* harmony default export */ __webpack_exports__["default"] = ({
-  props: ['product', 'baseUrl', 'productProperties'],
+  props: ['product', 'baseUrl', 'productProperties', 'productAttributes', 'productVariations'],
   components: {
     'quil-editor': vue_quill_editor__WEBPACK_IMPORTED_MODULE_2__["quillEditor"]
   },
   data: function data() {
     return {
       productForm: this.$form.createForm(this),
+      variationForm: this.$form.createForm(this),
       type: null,
       description: null,
       status: 0,
@@ -68440,15 +68527,90 @@ __webpack_require__.r(__webpack_exports__);
       is_taxable: 0,
       categories: [],
       property: {},
-      productImages: []
+      productImages: [],
+      attributeIds: [],
+      columns: columns,
+      variationModelVisible: false,
+      variationFields: ['id', 'name', 'slug', 'barcode', 'sku', 'qty', 'price', 'weight', 'length', 'width', 'height']
     };
   },
   methods: {
+    clickVariationSave: function clickVariationSave(e) {
+      var _this = this;
+
+      this.variationForm.validateFields(function (err, data) {
+        if (lodash_isNil__WEBPACK_IMPORTED_MODULE_0___default()(err)) {
+          var url = _this.baseUrl + '/variation/' + _this.product.id + '/save-variation';
+          var app = _this;
+          axios__WEBPACK_IMPORTED_MODULE_3___default.a.post(url, data).then(function (res) {
+            if (res.data.success) {
+              app.$notification.success({
+                key: 'product.save.variation.success',
+                message: res.data.message
+              });
+              window.location.reload();
+            } else {
+              alert('there is an error');
+            }
+          });
+        }
+      });
+    },
+    deleteVariation: function deleteVariation(model) {
+      var url = this.baseUrl + '/variation/' + model.variation_id;
+      var app = this;
+      axios__WEBPACK_IMPORTED_MODULE_3___default.a["delete"](url).then(function (res) {
+        if (res.data.success) {
+          app.$notification.success({
+            key: 'product.delete.variation.success',
+            message: res.data.message
+          });
+          window.location.reload();
+        } else {
+          alert('there is an error');
+        }
+      });
+    },
+    showVariationModel: function showVariationModel(model) {
+      var _this2 = this;
+
+      this.variationModelVisible = true;
+      var variationModel = model.variationModel;
+      this.variationFields.forEach(function (field) {
+        _this2.variationForm.getFieldDecorator(field, {
+          initialValue: variationModel[field]
+        });
+      });
+    },
     handleSubmit: function handleSubmit(e) {
       this.productForm.validateFields(function (err, values) {
         if (err !== null) {
           e.preventDefault();
         }
+      });
+    },
+    handleVariationBtnClick: function handleVariationBtnClick(e) {
+      var data = {
+        attributes: this.attributeIds
+      };
+      var url = this.baseUrl + '/variation/' + this.product.id + '/create-variation';
+      var app = this;
+      axios__WEBPACK_IMPORTED_MODULE_3___default.a.post(url, data).then(function (res) {
+        if (res.data.success) {
+          app.$notification.success({
+            key: 'product.create.variation.success',
+            message: res.data.message
+          });
+          window.location.reload();
+        } else {
+          alert('there is an error');
+        }
+      });
+    },
+    changeVariation: function changeVariation(values) {
+      var app = this;
+      values.forEach(function (val) {
+        app.attributeIds.push(val);
       });
     },
     handlePropertyChange: function handlePropertyChange(id, val) {
@@ -68511,90 +68673,19 @@ __webpack_require__.r(__webpack_exports__);
     }
   },
   mounted: function mounted() {
-    var _this = this;
+    var _this3 = this;
 
     if (!lodash_isNil__WEBPACK_IMPORTED_MODULE_0___default()(this.product)) {
       this.type = this.product.type;
       this.description = this.product.description;
       this.productProperties.forEach(function (record) {
-        _this.property[record.id] = record.product_value.value;
+        _this3.property[record.id] = record.product_value.value;
+      });
+      this.productAttributes.forEach(function (record) {
+        _this3.attributeIds.push(record.id);
       });
       this.product.images.forEach(function (record) {
-        _this.productImages.push(record);
-      });
-    }
-  }
-});
-
-/***/ }),
-
-/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./vendor/avored/framework/resources/components/catalog/property/PropertyIndex.vue?vue&type=script&lang=js&":
-/*!**************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./vendor/avored/framework/resources/components/catalog/property/PropertyIndex.vue?vue&type=script&lang=js& ***!
-  \**************************************************************************************************************************************************************************************************************/
-/*! exports provided: default */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-var columns = [{
-  title: 'Name',
-  dataIndex: 'name',
-  key: 'name',
-  sorter: true
-}, {
-  title: 'Slug',
-  dataIndex: 'slug',
-  key: 'slug',
-  sorter: true
-}, {
-  title: 'Action',
-  key: 'action',
-  scopedSlots: {
-    customRender: 'action'
-  },
-  sorter: false,
-  width: "10%"
-}];
-/* harmony default export */ __webpack_exports__["default"] = ({
-  props: ['baseUrl'],
-  data: function data() {
-    return {
-      columns: columns
-    };
-  },
-  methods: {
-    getEditUrl: function getEditUrl(record) {
-      return this.baseUrl + '/property/' + record.id + '/edit';
-    },
-    getDeleteUrl: function getDeleteUrl(record) {
-      return this.baseUrl + '/property/' + record.id;
-    },
-    deleteProperty: function deleteProperty(record) {
-      var url = this.baseUrl + '/property/' + record.id;
-      var app = this;
-      this.$confirm({
-        title: 'Do you Want to delete ' + record.name + ' property?',
-        okType: 'danger',
-        onOk: function onOk() {
-          axios["delete"](url).then(function (response) {
-            if (response.data.success === true) {
-              app.$notification.error({
-                key: 'property.delete.success',
-                message: response.data.message
-              });
-            }
-
-            window.location.reload();
-          })["catch"](function (errors) {
-            app.$notification.error({
-              key: 'property.delete.error',
-              message: errors.message
-            });
-          });
-        },
-        onCancel: function onCancel() {// Do nothing
-        }
+        _this3.productImages.push(record);
       });
     }
   }
@@ -68719,6 +68810,109 @@ var id = 0;
 
 /***/ }),
 
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./vendor/avored/framework/resources/components/catalog/property/PropertyTable.vue?vue&type=script&lang=js&":
+/*!**************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./vendor/avored/framework/resources/components/catalog/property/PropertyTable.vue?vue&type=script&lang=js& ***!
+  \**************************************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var lodash_isNil__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! lodash/isNil */ "./node_modules/lodash/isNil.js");
+/* harmony import */ var lodash_isNil__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(lodash_isNil__WEBPACK_IMPORTED_MODULE_0__);
+
+var columns = [{
+  title: 'Name',
+  dataIndex: 'name',
+  key: 'name',
+  sorter: true
+}, {
+  title: 'Slug',
+  dataIndex: 'slug',
+  key: 'slug',
+  sorter: true
+}, {
+  title: 'Action',
+  key: 'action',
+  scopedSlots: {
+    customRender: 'action'
+  },
+  sorter: false,
+  width: "10%"
+}];
+/* harmony default export */ __webpack_exports__["default"] = ({
+  props: ['baseUrl', 'properties'],
+  data: function data() {
+    return {
+      columns: columns
+    };
+  },
+  methods: {
+    handleTableChange: function handleTableChange(pagination, filters, sorter) {
+      this.properties.sort(function (a, b) {
+        var columnKey = sorter.columnKey;
+        var order = sorter.order;
+
+        if (lodash_isNil__WEBPACK_IMPORTED_MODULE_0___default()(a[columnKey])) {
+          a[columnKey] = '';
+        }
+
+        if (lodash_isNil__WEBPACK_IMPORTED_MODULE_0___default()(b[columnKey])) {
+          b[columnKey] = '';
+        }
+
+        if (order === 'ascend') {
+          if (a[columnKey] < b[columnKey]) return -1;
+          if (a[columnKey] > b[columnKey]) return 1;
+        }
+
+        if (order === 'descend') {
+          if (a[columnKey] > b[columnKey]) return -1;
+          if (a[columnKey] < b[columnKey]) return 1;
+        }
+
+        return 0;
+      });
+    },
+    getEditUrl: function getEditUrl(record) {
+      return this.baseUrl + '/property/' + record.id + '/edit';
+    },
+    getDeleteUrl: function getDeleteUrl(record) {
+      return this.baseUrl + '/property/' + record.id;
+    },
+    deleteProperty: function deleteProperty(record) {
+      var url = this.baseUrl + '/property/' + record.id;
+      var app = this;
+      this.$confirm({
+        title: 'Do you Want to delete ' + record.name + ' property?',
+        okType: 'danger',
+        onOk: function onOk() {
+          axios["delete"](url).then(function (response) {
+            if (response.data.success === true) {
+              app.$notification.error({
+                key: 'property.delete.success',
+                message: response.data.message
+              });
+            }
+
+            window.location.reload();
+          })["catch"](function (errors) {
+            app.$notification.error({
+              key: 'property.delete.error',
+              message: errors.message
+            });
+          });
+        },
+        onCancel: function onCancel() {// Do nothing
+        }
+      });
+    }
+  }
+});
+
+/***/ }),
+
 /***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./vendor/avored/framework/resources/components/cms/menu/MenuSave.vue?vue&type=script&lang=js&":
 /*!*************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./vendor/avored/framework/resources/components/cms/menu/MenuSave.vue?vue&type=script&lang=js& ***!
@@ -68762,85 +68956,6 @@ __webpack_require__.r(__webpack_exports__);
   mounted: function mounted() {
     if (!lodash_isNil__WEBPACK_IMPORTED_MODULE_1___default()(this.page)) {
       this.content = this.page.content;
-    }
-  }
-});
-
-/***/ }),
-
-/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./vendor/avored/framework/resources/components/cms/page/PageIndex.vue?vue&type=script&lang=js&":
-/*!**************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./vendor/avored/framework/resources/components/cms/page/PageIndex.vue?vue&type=script&lang=js& ***!
-  \**************************************************************************************************************************************************************************************************/
-/*! exports provided: default */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-var columns = [{
-  title: 'Name',
-  dataIndex: 'name',
-  key: 'name',
-  sorter: true
-}, {
-  title: 'Slug',
-  dataIndex: 'slug',
-  key: 'slug',
-  sorter: true
-}, {
-  title: 'Meta Title',
-  dataIndex: 'meta_title',
-  key: 'meta_title',
-  sorter: true
-}, {
-  title: 'Action',
-  key: 'action',
-  scopedSlots: {
-    customRender: 'action'
-  },
-  sorter: false,
-  width: "10%"
-}];
-/* harmony default export */ __webpack_exports__["default"] = ({
-  props: ['baseUrl'],
-  data: function data() {
-    return {
-      columns: columns
-    };
-  },
-  methods: {
-    getEditUrl: function getEditUrl(record) {
-      return this.baseUrl + '/page/' + record.id + '/edit';
-    },
-    getDeleteUrl: function getDeleteUrl(record) {
-      return this.baseUrl + '/page/' + record.id;
-    },
-    deletePage: function deletePage(record) {
-      var url = this.baseUrl + '/page/' + record.id;
-      var app = this;
-      this.$confirm({
-        title: 'Do you Want to delete ' + record.name + ' page?',
-        okType: 'danger',
-        onOk: function onOk() {
-          axios["delete"](url).then(function (response) {
-            if (response.data.success === true) {
-              app.$notification.error({
-                key: 'page.delete.success',
-                message: response.data.message
-              });
-            }
-
-            window.location.reload();
-          })["catch"](function (errors) {
-            app.$notification.error({
-              key: 'page.delete.error',
-              message: errors.message
-            });
-          });
-        },
-        onCancel: function onCancel() {// Do nothing
-        }
-      });
     }
   }
 });
@@ -68894,19 +69009,32 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
-/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./vendor/avored/framework/resources/components/order/order-status/OrderStatusIndex.vue?vue&type=script&lang=js&":
-/*!*******************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./vendor/avored/framework/resources/components/order/order-status/OrderStatusIndex.vue?vue&type=script&lang=js& ***!
-  \*******************************************************************************************************************************************************************************************************************/
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./vendor/avored/framework/resources/components/cms/page/PageTable.vue?vue&type=script&lang=js&":
+/*!**************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./vendor/avored/framework/resources/components/cms/page/PageTable.vue?vue&type=script&lang=js& ***!
+  \**************************************************************************************************************************************************************************************************/
 /*! exports provided: default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
+/* harmony import */ var lodash_isNil__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! lodash/isNil */ "./node_modules/lodash/isNil.js");
+/* harmony import */ var lodash_isNil__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(lodash_isNil__WEBPACK_IMPORTED_MODULE_0__);
+
 var columns = [{
   title: 'Name',
   dataIndex: 'name',
   key: 'name',
+  sorter: true
+}, {
+  title: 'Slug',
+  dataIndex: 'slug',
+  key: 'slug',
+  sorter: true
+}, {
+  title: 'Meta Title',
+  dataIndex: 'meta_title',
+  key: 'meta_title',
   sorter: true
 }, {
   title: 'Action',
@@ -68918,30 +69046,56 @@ var columns = [{
   width: "10%"
 }];
 /* harmony default export */ __webpack_exports__["default"] = ({
-  props: ['baseUrl'],
+  props: ['baseUrl', 'pages'],
   data: function data() {
     return {
       columns: columns
     };
   },
   methods: {
+    handleTableChange: function handleTableChange(pagination, filters, sorter) {
+      this.pages.sort(function (a, b) {
+        var columnKey = sorter.columnKey;
+        var order = sorter.order;
+
+        if (lodash_isNil__WEBPACK_IMPORTED_MODULE_0___default()(a[columnKey])) {
+          a[columnKey] = '';
+        }
+
+        if (lodash_isNil__WEBPACK_IMPORTED_MODULE_0___default()(b[columnKey])) {
+          b[columnKey] = '';
+        }
+
+        if (order === 'ascend') {
+          if (a[columnKey] < b[columnKey]) return -1;
+          if (a[columnKey] > b[columnKey]) return 1;
+        }
+
+        if (order === 'descend') {
+          if (a[columnKey] > b[columnKey]) return -1;
+          if (a[columnKey] < b[columnKey]) return 1;
+        }
+
+        return 0;
+      });
+    },
     getEditUrl: function getEditUrl(record) {
-      return this.baseUrl + '/order-status/' + record.id + '/edit';
+      return this.baseUrl + '/page/' + record.id + '/edit';
     },
     getDeleteUrl: function getDeleteUrl(record) {
-      return this.baseUrl + '/order-status/' + record.id;
+      return this.baseUrl + '/page/' + record.id;
     },
-    deleteOrderStatus: function deleteOrderStatus(record) {
-      var url = this.baseUrl + '/order-status/' + record.id;
+    deletePage: function deletePage(record) {
+      var url = this.baseUrl + '/page/' + record.id;
       var app = this;
       this.$confirm({
-        title: 'Do you Want to delete ' + record.name + ' order-status?',
+        title: 'Do you Want to delete ' + record.name + ' page?',
         okType: 'danger',
         onOk: function onOk() {
           axios["delete"](url).then(function (response) {
             if (response.data.success === true) {
               app.$notification.error({
-                key: 'order-status.delete.success',
+                key: 'page.delete.success',
                 message: response.data.message
               });
             }
@@ -68949,7 +69103,7 @@ var columns = [{
             window.location.reload();
           })["catch"](function (errors) {
             app.$notification.error({
-              key: 'order-status.delete.error',
+              key: 'page.delete.error',
               message: errors.message
             });
           });
@@ -69005,6 +69159,104 @@ __webpack_require__.r(__webpack_exports__);
   mounted: function mounted() {
     if (!lodash_isNil__WEBPACK_IMPORTED_MODULE_0___default()(this.orderStatus)) {
       this.is_default = this.orderStatus.is_default;
+    }
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./vendor/avored/framework/resources/components/order/order-status/OrderStatusTable.vue?vue&type=script&lang=js&":
+/*!*******************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./vendor/avored/framework/resources/components/order/order-status/OrderStatusTable.vue?vue&type=script&lang=js& ***!
+  \*******************************************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var lodash_isNil__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! lodash/isNil */ "./node_modules/lodash/isNil.js");
+/* harmony import */ var lodash_isNil__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(lodash_isNil__WEBPACK_IMPORTED_MODULE_0__);
+
+var columns = [{
+  title: 'Name',
+  dataIndex: 'name',
+  key: 'name',
+  sorter: true
+}, {
+  title: 'Action',
+  key: 'action',
+  scopedSlots: {
+    customRender: 'action'
+  },
+  sorter: false,
+  width: "10%"
+}];
+/* harmony default export */ __webpack_exports__["default"] = ({
+  props: ['baseUrl', 'orderStatuses'],
+  data: function data() {
+    return {
+      columns: columns
+    };
+  },
+  methods: {
+    handleTableChange: function handleTableChange(pagination, filters, sorter) {
+      this.orderStatuses.sort(function (a, b) {
+        var columnKey = sorter.columnKey;
+        var order = sorter.order;
+
+        if (lodash_isNil__WEBPACK_IMPORTED_MODULE_0___default()(a[columnKey])) {
+          a[columnKey] = '';
+        }
+
+        if (lodash_isNil__WEBPACK_IMPORTED_MODULE_0___default()(b[columnKey])) {
+          b[columnKey] = '';
+        }
+
+        if (order === 'ascend') {
+          if (a[columnKey] < b[columnKey]) return -1;
+          if (a[columnKey] > b[columnKey]) return 1;
+        }
+
+        if (order === 'descend') {
+          if (a[columnKey] > b[columnKey]) return -1;
+          if (a[columnKey] < b[columnKey]) return 1;
+        }
+
+        return 0;
+      });
+    },
+    getEditUrl: function getEditUrl(record) {
+      return this.baseUrl + '/order-status/' + record.id + '/edit';
+    },
+    getDeleteUrl: function getDeleteUrl(record) {
+      return this.baseUrl + '/order-status/' + record.id;
+    },
+    deleteOrderStatus: function deleteOrderStatus(record) {
+      var url = this.baseUrl + '/order-status/' + record.id;
+      var app = this;
+      this.$confirm({
+        title: 'Do you Want to delete ' + record.name + ' order-status?',
+        okType: 'danger',
+        onOk: function onOk() {
+          axios["delete"](url).then(function (response) {
+            if (response.data.success === true) {
+              app.$notification.error({
+                key: 'order-status.delete.success',
+                message: response.data.message
+              });
+            }
+
+            window.location.reload();
+          })["catch"](function (errors) {
+            app.$notification.error({
+              key: 'order-status.delete.error',
+              message: errors.message
+            });
+          });
+        },
+        onCancel: function onCancel() {// Do nothing
+        }
+      });
     }
   }
 });
@@ -69179,88 +69431,6 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
-/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./vendor/avored/framework/resources/components/system/admin-user/AdminUserIndex.vue?vue&type=script&lang=js&":
-/*!****************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./vendor/avored/framework/resources/components/system/admin-user/AdminUserIndex.vue?vue&type=script&lang=js& ***!
-  \****************************************************************************************************************************************************************************************************************/
-/*! exports provided: default */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-var columns = [{
-  title: 'First Name',
-  dataIndex: 'first_name',
-  key: 'first_name',
-  sorter: true
-}, {
-  title: 'Last Name',
-  dataIndex: 'last_name',
-  key: 'last_name',
-  sorter: true
-}, {
-  title: 'Email',
-  dataIndex: 'email',
-  key: 'email',
-  sorter: true
-}, {
-  title: 'Action',
-  key: 'action',
-  scopedSlots: {
-    customRender: 'action'
-  },
-  sorter: false,
-  width: "10%"
-}];
-/* harmony default export */ __webpack_exports__["default"] = ({
-  props: ['adminUsers', 'baseUrl'],
-  data: function data() {
-    return {
-      columns: columns
-    };
-  },
-  methods: {
-    getData: function getData() {
-      return this.languages;
-    },
-    getEditUrl: function getEditUrl(record) {
-      return this.baseUrl + '/admin-user/' + record.id + '/edit';
-    },
-    getDeleteUrl: function getDeleteUrl(record) {
-      return this.baseUrl + '/admin-user/' + record.id;
-    },
-    deleteRole: function deleteRole(record) {
-      var url = this.baseUrl + '/admin-user/' + record.id;
-      var app = this;
-      this.$confirm({
-        title: 'Do you Want to delete ' + record.name + ' admin-user?',
-        okType: 'danger',
-        onOk: function onOk() {
-          axios["delete"](url).then(function (response) {
-            if (response.data.success === true) {
-              app.$notification.error({
-                key: 'admin.user.delete.success',
-                message: response.data.message
-              });
-            }
-
-            window.location.reload();
-          })["catch"](function (errors) {
-            app.$notification.error({
-              key: 'admin.user.delete.error',
-              message: errors.message
-            });
-          });
-        },
-        onCancel: function onCancel() {// Do nothing
-        }
-      });
-    }
-  }
-});
-
-/***/ }),
-
 /***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./vendor/avored/framework/resources/components/system/admin-user/AdminUserSave.vue?vue&type=script&lang=js&":
 /*!***************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./vendor/avored/framework/resources/components/system/admin-user/AdminUserSave.vue?vue&type=script&lang=js& ***!
@@ -69338,6 +69508,114 @@ __webpack_require__.r(__webpack_exports__);
     this.headers = {
       'X-CSRF-TOKEN': document.head.querySelector('meta[name="csrf-token"]').content
     };
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./vendor/avored/framework/resources/components/system/admin-user/AdminUserTable.vue?vue&type=script&lang=js&":
+/*!****************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./vendor/avored/framework/resources/components/system/admin-user/AdminUserTable.vue?vue&type=script&lang=js& ***!
+  \****************************************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var lodash_isNil__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! lodash/isNil */ "./node_modules/lodash/isNil.js");
+/* harmony import */ var lodash_isNil__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(lodash_isNil__WEBPACK_IMPORTED_MODULE_0__);
+
+var columns = [{
+  title: 'First Name',
+  dataIndex: 'first_name',
+  key: 'first_name',
+  sorter: true
+}, {
+  title: 'Last Name',
+  dataIndex: 'last_name',
+  key: 'last_name',
+  sorter: true
+}, {
+  title: 'Email',
+  dataIndex: 'email',
+  key: 'email',
+  sorter: true
+}, {
+  title: 'Action',
+  key: 'action',
+  scopedSlots: {
+    customRender: 'action'
+  },
+  sorter: false,
+  width: "10%"
+}];
+/* harmony default export */ __webpack_exports__["default"] = ({
+  props: ['adminUsers', 'baseUrl'],
+  data: function data() {
+    return {
+      columns: columns
+    };
+  },
+  methods: {
+    handleTableChange: function handleTableChange(pagination, filters, sorter) {
+      this.adminUsers.sort(function (a, b) {
+        var columnKey = sorter.columnKey;
+        var order = sorter.order;
+
+        if (lodash_isNil__WEBPACK_IMPORTED_MODULE_0___default()(a[columnKey])) {
+          a[columnKey] = '';
+        }
+
+        if (lodash_isNil__WEBPACK_IMPORTED_MODULE_0___default()(b[columnKey])) {
+          b[columnKey] = '';
+        }
+
+        if (order === 'ascend') {
+          if (a[columnKey] < b[columnKey]) return -1;
+          if (a[columnKey] > b[columnKey]) return 1;
+        }
+
+        if (order === 'descend') {
+          if (a[columnKey] > b[columnKey]) return -1;
+          if (a[columnKey] < b[columnKey]) return 1;
+        }
+
+        return 0;
+      });
+    },
+    getEditUrl: function getEditUrl(record) {
+      return this.baseUrl + '/admin-user/' + record.id + '/edit';
+    },
+    getDeleteUrl: function getDeleteUrl(record) {
+      return this.baseUrl + '/admin-user/' + record.id;
+    },
+    deleteRole: function deleteRole(record) {
+      var url = this.baseUrl + '/admin-user/' + record.id;
+      var app = this;
+      this.$confirm({
+        title: 'Do you Want to delete ' + record.name + ' admin-user?',
+        okType: 'danger',
+        onOk: function onOk() {
+          axios["delete"](url).then(function (response) {
+            if (response.data.success === true) {
+              app.$notification.error({
+                key: 'admin.user.delete.success',
+                message: response.data.message
+              });
+            }
+
+            window.location.reload();
+          })["catch"](function (errors) {
+            app.$notification.error({
+              key: 'admin.user.delete.error',
+              message: errors.message
+            });
+          });
+        },
+        onCancel: function onCancel() {// Do nothing
+        }
+      });
+    }
   }
 });
 
@@ -69511,83 +69789,6 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
-/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./vendor/avored/framework/resources/components/system/language/LanguageIndex.vue?vue&type=script&lang=js&":
-/*!*************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./vendor/avored/framework/resources/components/system/language/LanguageIndex.vue?vue&type=script&lang=js& ***!
-  \*************************************************************************************************************************************************************************************************************/
-/*! exports provided: default */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-var columns = [{
-  title: 'Name',
-  dataIndex: 'name',
-  key: 'name',
-  sorter: true
-}, {
-  title: 'Code',
-  dataIndex: 'code',
-  key: 'code',
-  sorter: true
-}, {
-  title: 'Action',
-  key: 'action',
-  scopedSlots: {
-    customRender: 'action'
-  },
-  sorter: false,
-  width: "10%"
-}];
-/* harmony default export */ __webpack_exports__["default"] = ({
-  props: ['languages', 'baseUrl'],
-  data: function data() {
-    return {
-      columns: columns
-    };
-  },
-  methods: {
-    getData: function getData() {
-      return this.languages;
-    },
-    getEditUrl: function getEditUrl(record) {
-      return this.baseUrl + '/language/' + record.id + '/edit';
-    },
-    getDeleteUrl: function getDeleteUrl(record) {
-      return this.baseUrl + '/language/' + record.id;
-    },
-    deleteLanguage: function deleteLanguage(record) {
-      var url = this.baseUrl + '/language/' + record.id;
-      var app = this;
-      this.$confirm({
-        title: 'Do you Want to delete ' + record.name + ' languages?',
-        okType: 'danger',
-        onOk: function onOk() {
-          axios["delete"](url).then(function (response) {
-            if (response.data.success === true) {
-              app.$notification.error({
-                key: 'language.delete.success',
-                message: response.data.message
-              });
-            }
-
-            window.location.reload();
-          })["catch"](function (errors) {
-            app.$notification.error({
-              key: 'language.delete.error',
-              message: errors.message
-            });
-          });
-        },
-        onCancel: function onCancel() {// Do nothing
-        }
-      });
-    }
-  }
-});
-
-/***/ }),
-
 /***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./vendor/avored/framework/resources/components/system/language/LanguageSave.vue?vue&type=script&lang=js&":
 /*!************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./vendor/avored/framework/resources/components/system/language/LanguageSave.vue?vue&type=script&lang=js& ***!
@@ -69636,19 +69837,27 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
-/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./vendor/avored/framework/resources/components/system/role/RoleIndex.vue?vue&type=script&lang=js&":
-/*!*****************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./vendor/avored/framework/resources/components/system/role/RoleIndex.vue?vue&type=script&lang=js& ***!
-  \*****************************************************************************************************************************************************************************************************/
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./vendor/avored/framework/resources/components/system/language/LanguageTable.vue?vue&type=script&lang=js&":
+/*!*************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./vendor/avored/framework/resources/components/system/language/LanguageTable.vue?vue&type=script&lang=js& ***!
+  \*************************************************************************************************************************************************************************************************************/
 /*! exports provided: default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
+/* harmony import */ var lodash_isNil__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! lodash/isNil */ "./node_modules/lodash/isNil.js");
+/* harmony import */ var lodash_isNil__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(lodash_isNil__WEBPACK_IMPORTED_MODULE_0__);
+
 var columns = [{
   title: 'Name',
   dataIndex: 'name',
   key: 'name',
+  sorter: true
+}, {
+  title: 'Code',
+  dataIndex: 'code',
+  key: 'code',
   sorter: true
 }, {
   title: 'Action',
@@ -69660,33 +69869,56 @@ var columns = [{
   width: "10%"
 }];
 /* harmony default export */ __webpack_exports__["default"] = ({
-  props: ['roles', 'baseUrl'],
+  props: ['languages', 'baseUrl'],
   data: function data() {
     return {
       columns: columns
     };
   },
   methods: {
-    getData: function getData() {
-      return this.roles;
+    handleTableChange: function handleTableChange(pagination, filters, sorter) {
+      this.languages.sort(function (a, b) {
+        var columnKey = sorter.columnKey;
+        var order = sorter.order;
+
+        if (lodash_isNil__WEBPACK_IMPORTED_MODULE_0___default()(a[columnKey])) {
+          a[columnKey] = '';
+        }
+
+        if (lodash_isNil__WEBPACK_IMPORTED_MODULE_0___default()(b[columnKey])) {
+          b[columnKey] = '';
+        }
+
+        if (order === 'ascend') {
+          if (a[columnKey] < b[columnKey]) return -1;
+          if (a[columnKey] > b[columnKey]) return 1;
+        }
+
+        if (order === 'descend') {
+          if (a[columnKey] > b[columnKey]) return -1;
+          if (a[columnKey] < b[columnKey]) return 1;
+        }
+
+        return 0;
+      });
     },
     getEditUrl: function getEditUrl(record) {
-      return this.baseUrl + '/role/' + record.id + '/edit';
+      return this.baseUrl + '/language/' + record.id + '/edit';
     },
     getDeleteUrl: function getDeleteUrl(record) {
-      return this.baseUrl + '/role/' + record.id;
+      return this.baseUrl + '/language/' + record.id;
     },
-    deleteRole: function deleteRole(record) {
-      var url = this.baseUrl + '/role/' + record.id;
+    deleteLanguage: function deleteLanguage(record) {
+      var url = this.baseUrl + '/language/' + record.id;
       var app = this;
       this.$confirm({
-        title: 'Do you Want to delete ' + record.name + ' role?',
+        title: 'Do you Want to delete ' + record.name + ' languages?',
         okType: 'danger',
         onOk: function onOk() {
           axios["delete"](url).then(function (response) {
             if (response.data.success === true) {
               app.$notification.error({
-                key: 'role.delete.success',
+                key: 'language.delete.success',
                 message: response.data.message
               });
             }
@@ -69694,7 +69926,7 @@ var columns = [{
             window.location.reload();
           })["catch"](function (errors) {
             app.$notification.error({
-              key: 'role.delete.error',
+              key: 'language.delete.error',
               message: errors.message
             });
           });
@@ -69750,24 +69982,22 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
-/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./vendor/avored/framework/resources/components/system/state/StateIndex.vue?vue&type=script&lang=js&":
-/*!*******************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./vendor/avored/framework/resources/components/system/state/StateIndex.vue?vue&type=script&lang=js& ***!
-  \*******************************************************************************************************************************************************************************************************/
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./vendor/avored/framework/resources/components/system/role/RoleTable.vue?vue&type=script&lang=js&":
+/*!*****************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./vendor/avored/framework/resources/components/system/role/RoleTable.vue?vue&type=script&lang=js& ***!
+  \*****************************************************************************************************************************************************************************************************/
 /*! exports provided: default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
+/* harmony import */ var lodash_isNil__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! lodash/isNil */ "./node_modules/lodash/isNil.js");
+/* harmony import */ var lodash_isNil__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(lodash_isNil__WEBPACK_IMPORTED_MODULE_0__);
+
 var columns = [{
   title: 'Name',
   dataIndex: 'name',
   key: 'name',
-  sorter: true
-}, {
-  title: 'Code',
-  dataIndex: 'code',
-  key: 'code',
   sorter: true
 }, {
   title: 'Action',
@@ -69779,33 +70009,56 @@ var columns = [{
   width: "10%"
 }];
 /* harmony default export */ __webpack_exports__["default"] = ({
-  props: ['states', 'baseUrl'],
+  props: ['roles', 'baseUrl'],
   data: function data() {
     return {
       columns: columns
     };
   },
   methods: {
-    getData: function getData() {
-      return this.states;
+    handleTableChange: function handleTableChange(pagination, filters, sorter) {
+      this.roles.sort(function (a, b) {
+        var columnKey = sorter.columnKey;
+        var order = sorter.order;
+
+        if (lodash_isNil__WEBPACK_IMPORTED_MODULE_0___default()(a[columnKey])) {
+          a[columnKey] = '';
+        }
+
+        if (lodash_isNil__WEBPACK_IMPORTED_MODULE_0___default()(b[columnKey])) {
+          b[columnKey] = '';
+        }
+
+        if (order === 'ascend') {
+          if (a[columnKey] < b[columnKey]) return -1;
+          if (a[columnKey] > b[columnKey]) return 1;
+        }
+
+        if (order === 'descend') {
+          if (a[columnKey] > b[columnKey]) return -1;
+          if (a[columnKey] < b[columnKey]) return 1;
+        }
+
+        return 0;
+      });
     },
     getEditUrl: function getEditUrl(record) {
-      return this.baseUrl + '/state/' + record.id + '/edit';
+      return this.baseUrl + '/role/' + record.id + '/edit';
     },
     getDeleteUrl: function getDeleteUrl(record) {
-      return this.baseUrl + '/state/' + record.id;
+      return this.baseUrl + '/role/' + record.id;
     },
-    deleteState: function deleteState(record) {
-      var url = this.baseUrl + '/state/' + record.id;
+    deleteRole: function deleteRole(record) {
+      var url = this.baseUrl + '/role/' + record.id;
       var app = this;
       this.$confirm({
-        title: 'Do you Want to delete ' + record.name + ' state?',
+        title: 'Do you Want to delete ' + record.name + ' role?',
         okType: 'danger',
         onOk: function onOk() {
           axios["delete"](url).then(function (response) {
             if (response.data.success === true) {
               app.$notification.error({
-                key: 'state.delete.success',
+                key: 'role.delete.success',
                 message: response.data.message
               });
             }
@@ -69813,7 +70066,7 @@ var columns = [{
             window.location.reload();
           })["catch"](function (errors) {
             app.$notification.error({
-              key: 'state.delete.error',
+              key: 'role.delete.error',
               message: errors.message
             });
           });
@@ -69871,19 +70124,27 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
-/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./vendor/avored/framework/resources/components/system/tax-group/TaxGroupIndex.vue?vue&type=script&lang=js&":
-/*!**************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./vendor/avored/framework/resources/components/system/tax-group/TaxGroupIndex.vue?vue&type=script&lang=js& ***!
-  \**************************************************************************************************************************************************************************************************************/
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./vendor/avored/framework/resources/components/system/state/StateTable.vue?vue&type=script&lang=js&":
+/*!*******************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./vendor/avored/framework/resources/components/system/state/StateTable.vue?vue&type=script&lang=js& ***!
+  \*******************************************************************************************************************************************************************************************************/
 /*! exports provided: default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
+/* harmony import */ var lodash_isNil__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! lodash/isNil */ "./node_modules/lodash/isNil.js");
+/* harmony import */ var lodash_isNil__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(lodash_isNil__WEBPACK_IMPORTED_MODULE_0__);
+
 var columns = [{
   title: 'Name',
   dataIndex: 'name',
   key: 'name',
+  sorter: true
+}, {
+  title: 'Code',
+  dataIndex: 'code',
+  key: 'code',
   sorter: true
 }, {
   title: 'Action',
@@ -69895,30 +70156,56 @@ var columns = [{
   width: "10%"
 }];
 /* harmony default export */ __webpack_exports__["default"] = ({
-  props: ['baseUrl'],
+  props: ['states', 'baseUrl'],
   data: function data() {
     return {
       columns: columns
     };
   },
   methods: {
+    handleTableChange: function handleTableChange(pagination, filters, sorter) {
+      this.states.sort(function (a, b) {
+        var columnKey = sorter.columnKey;
+        var order = sorter.order;
+
+        if (lodash_isNil__WEBPACK_IMPORTED_MODULE_0___default()(a[columnKey])) {
+          a[columnKey] = '';
+        }
+
+        if (lodash_isNil__WEBPACK_IMPORTED_MODULE_0___default()(b[columnKey])) {
+          b[columnKey] = '';
+        }
+
+        if (order === 'ascend') {
+          if (a[columnKey] < b[columnKey]) return -1;
+          if (a[columnKey] > b[columnKey]) return 1;
+        }
+
+        if (order === 'descend') {
+          if (a[columnKey] > b[columnKey]) return -1;
+          if (a[columnKey] < b[columnKey]) return 1;
+        }
+
+        return 0;
+      });
+    },
     getEditUrl: function getEditUrl(record) {
-      return this.baseUrl + '/tax-group/' + record.id + '/edit';
+      return this.baseUrl + '/state/' + record.id + '/edit';
     },
     getDeleteUrl: function getDeleteUrl(record) {
-      return this.baseUrl + '/tax-group/' + record.id;
+      return this.baseUrl + '/state/' + record.id;
     },
-    deleteTaxGroup: function deleteTaxGroup(record) {
-      var url = this.baseUrl + '/tax-group/' + record.id;
+    deleteState: function deleteState(record) {
+      var url = this.baseUrl + '/state/' + record.id;
       var app = this;
       this.$confirm({
-        title: 'Do you Want to delete ' + record.name + ' tax-group?',
+        title: 'Do you Want to delete ' + record.name + ' state?',
         okType: 'danger',
         onOk: function onOk() {
           axios["delete"](url).then(function (response) {
             if (response.data.success === true) {
               app.$notification.error({
-                key: 'tax-group.delete.success',
+                key: 'state.delete.success',
                 message: response.data.message
               });
             }
@@ -69926,7 +70213,7 @@ var columns = [{
             window.location.reload();
           })["catch"](function (errors) {
             app.$notification.error({
-              key: 'tax-group.delete.error',
+              key: 'state.delete.error',
               message: errors.message
             });
           });
@@ -69976,15 +70263,18 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
-/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./vendor/avored/framework/resources/components/system/tax-rate/TaxRateIndex.vue?vue&type=script&lang=js&":
-/*!************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./vendor/avored/framework/resources/components/system/tax-rate/TaxRateIndex.vue?vue&type=script&lang=js& ***!
-  \************************************************************************************************************************************************************************************************************/
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./vendor/avored/framework/resources/components/system/tax-group/TaxGroupTable.vue?vue&type=script&lang=js&":
+/*!**************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./vendor/avored/framework/resources/components/system/tax-group/TaxGroupTable.vue?vue&type=script&lang=js& ***!
+  \**************************************************************************************************************************************************************************************************************/
 /*! exports provided: default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
+/* harmony import */ var lodash_isNil__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! lodash/isNil */ "./node_modules/lodash/isNil.js");
+/* harmony import */ var lodash_isNil__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(lodash_isNil__WEBPACK_IMPORTED_MODULE_0__);
+
 var columns = [{
   title: 'Name',
   dataIndex: 'name',
@@ -70000,30 +70290,56 @@ var columns = [{
   width: "10%"
 }];
 /* harmony default export */ __webpack_exports__["default"] = ({
-  props: ['baseUrl'],
+  props: ['baseUrl', 'taxGroups'],
   data: function data() {
     return {
       columns: columns
     };
   },
   methods: {
+    handleTableChange: function handleTableChange(pagination, filters, sorter) {
+      this.taxGroups.sort(function (a, b) {
+        var columnKey = sorter.columnKey;
+        var order = sorter.order;
+
+        if (lodash_isNil__WEBPACK_IMPORTED_MODULE_0___default()(a[columnKey])) {
+          a[columnKey] = '';
+        }
+
+        if (lodash_isNil__WEBPACK_IMPORTED_MODULE_0___default()(b[columnKey])) {
+          b[columnKey] = '';
+        }
+
+        if (order === 'ascend') {
+          if (a[columnKey] < b[columnKey]) return -1;
+          if (a[columnKey] > b[columnKey]) return 1;
+        }
+
+        if (order === 'descend') {
+          if (a[columnKey] > b[columnKey]) return -1;
+          if (a[columnKey] < b[columnKey]) return 1;
+        }
+
+        return 0;
+      });
+    },
     getEditUrl: function getEditUrl(record) {
-      return this.baseUrl + '/tax-rate/' + record.id + '/edit';
+      return this.baseUrl + '/tax-group/' + record.id + '/edit';
     },
     getDeleteUrl: function getDeleteUrl(record) {
-      return this.baseUrl + '/tax-rate/' + record.id;
+      return this.baseUrl + '/tax-group/' + record.id;
     },
-    deleteTaxRate: function deleteTaxRate(record) {
-      var url = this.baseUrl + '/tax-rate/' + record.id;
+    deleteTaxGroup: function deleteTaxGroup(record) {
+      var url = this.baseUrl + '/tax-group/' + record.id;
       var app = this;
       this.$confirm({
-        title: 'Do you Want to delete ' + record.name + ' tax-rate?',
+        title: 'Do you Want to delete ' + record.name + ' tax-group?',
         okType: 'danger',
         onOk: function onOk() {
           axios["delete"](url).then(function (response) {
             if (response.data.success === true) {
               app.$notification.error({
-                key: 'tax-rate.delete.success',
+                key: 'tax-group.delete.success',
                 message: response.data.message
               });
             }
@@ -70031,7 +70347,7 @@ var columns = [{
             window.location.reload();
           })["catch"](function (errors) {
             app.$notification.error({
-              key: 'tax-rate.delete.error',
+              key: 'tax-group.delete.error',
               message: errors.message
             });
           });
@@ -70094,24 +70410,23 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
-/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./vendor/avored/framework/resources/components/user/user-group/UserGroupIndex.vue?vue&type=script&lang=js&":
-/*!**************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./vendor/avored/framework/resources/components/user/user-group/UserGroupIndex.vue?vue&type=script&lang=js& ***!
-  \**************************************************************************************************************************************************************************************************************/
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./vendor/avored/framework/resources/components/system/tax-rate/TaxRateTable.vue?vue&type=script&lang=js&":
+/*!************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./vendor/avored/framework/resources/components/system/tax-rate/TaxRateTable.vue?vue&type=script&lang=js& ***!
+  \************************************************************************************************************************************************************************************************************/
 /*! exports provided: default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
+/* harmony import */ var lodash_isNil__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! lodash/isNil */ "./node_modules/lodash/isNil.js");
+/* harmony import */ var lodash_isNil__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(lodash_isNil__WEBPACK_IMPORTED_MODULE_0__);
+//
+
 var columns = [{
   title: 'Name',
   dataIndex: 'name',
   key: 'name',
-  sorter: true
-}, {
-  title: 'Is Default',
-  dataIndex: 'is_default',
-  key: 'is_default',
   sorter: true
 }, {
   title: 'Action',
@@ -70123,30 +70438,56 @@ var columns = [{
   width: "10%"
 }];
 /* harmony default export */ __webpack_exports__["default"] = ({
-  props: ['baseUrl'],
+  props: ['baseUrl', 'taxRates'],
   data: function data() {
     return {
       columns: columns
     };
   },
   methods: {
+    handleTableChange: function handleTableChange(pagination, filters, sorter) {
+      this.taxRates.sort(function (a, b) {
+        var columnKey = sorter.columnKey;
+        var order = sorter.order;
+
+        if (lodash_isNil__WEBPACK_IMPORTED_MODULE_0___default()(a[columnKey])) {
+          a[columnKey] = '';
+        }
+
+        if (lodash_isNil__WEBPACK_IMPORTED_MODULE_0___default()(b[columnKey])) {
+          b[columnKey] = '';
+        }
+
+        if (order === 'ascend') {
+          if (a[columnKey] < b[columnKey]) return -1;
+          if (a[columnKey] > b[columnKey]) return 1;
+        }
+
+        if (order === 'descend') {
+          if (a[columnKey] > b[columnKey]) return -1;
+          if (a[columnKey] < b[columnKey]) return 1;
+        }
+
+        return 0;
+      });
+    },
     getEditUrl: function getEditUrl(record) {
-      return this.baseUrl + '/user-group/' + record.id + '/edit';
+      return this.baseUrl + '/tax-rate/' + record.id + '/edit';
     },
     getDeleteUrl: function getDeleteUrl(record) {
-      return this.baseUrl + '/user-group/' + record.id;
+      return this.baseUrl + '/tax-rate/' + record.id;
     },
-    deleteUserGroup: function deleteUserGroup(record) {
-      var url = this.baseUrl + '/user-group/' + record.id;
+    deleteTaxRate: function deleteTaxRate(record) {
+      var url = this.baseUrl + '/tax-rate/' + record.id;
       var app = this;
       this.$confirm({
-        title: 'Do you Want to delete ' + record.name + ' user-group?',
+        title: 'Do you Want to delete ' + record.name + ' tax-rate?',
         okType: 'danger',
         onOk: function onOk() {
           axios["delete"](url).then(function (response) {
             if (response.data.success === true) {
               app.$notification.error({
-                key: 'user-group.delete.success',
+                key: 'tax-rate.delete.success',
                 message: response.data.message
               });
             }
@@ -70154,7 +70495,7 @@ var columns = [{
             window.location.reload();
           })["catch"](function (errors) {
             app.$notification.error({
-              key: 'user-group.delete.error',
+              key: 'tax-rate.delete.error',
               message: errors.message
             });
           });
@@ -70213,6 +70554,109 @@ __webpack_require__.r(__webpack_exports__);
   mounted: function mounted() {
     if (!lodash_isNil__WEBPACK_IMPORTED_MODULE_1___default()(this.userGroup)) {
       this.is_default = this.userGroup.is_default;
+    }
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./vendor/avored/framework/resources/components/user/user-group/UserGroupTable.vue?vue&type=script&lang=js&":
+/*!**************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./vendor/avored/framework/resources/components/user/user-group/UserGroupTable.vue?vue&type=script&lang=js& ***!
+  \**************************************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var lodash_isNil__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! lodash/isNil */ "./node_modules/lodash/isNil.js");
+/* harmony import */ var lodash_isNil__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(lodash_isNil__WEBPACK_IMPORTED_MODULE_0__);
+
+var columns = [{
+  title: 'Name',
+  dataIndex: 'name',
+  key: 'name',
+  sorter: true
+}, {
+  title: 'Is Default',
+  dataIndex: 'is_default',
+  key: 'is_default',
+  sorter: true
+}, {
+  title: 'Action',
+  key: 'action',
+  scopedSlots: {
+    customRender: 'action'
+  },
+  sorter: false,
+  width: "10%"
+}];
+/* harmony default export */ __webpack_exports__["default"] = ({
+  props: ['baseUrl', 'userGroups'],
+  data: function data() {
+    return {
+      columns: columns
+    };
+  },
+  methods: {
+    handleTableChange: function handleTableChange(pagination, filters, sorter) {
+      this.userGroups.sort(function (a, b) {
+        var columnKey = sorter.columnKey;
+        var order = sorter.order;
+
+        if (lodash_isNil__WEBPACK_IMPORTED_MODULE_0___default()(a[columnKey])) {
+          a[columnKey] = '';
+        }
+
+        if (lodash_isNil__WEBPACK_IMPORTED_MODULE_0___default()(b[columnKey])) {
+          b[columnKey] = '';
+        }
+
+        if (order === 'ascend') {
+          if (a[columnKey] < b[columnKey]) return -1;
+          if (a[columnKey] > b[columnKey]) return 1;
+        }
+
+        if (order === 'descend') {
+          if (a[columnKey] > b[columnKey]) return -1;
+          if (a[columnKey] < b[columnKey]) return 1;
+        }
+
+        return 0;
+      });
+    },
+    getEditUrl: function getEditUrl(record) {
+      return this.baseUrl + '/user-group/' + record.id + '/edit';
+    },
+    getDeleteUrl: function getDeleteUrl(record) {
+      return this.baseUrl + '/user-group/' + record.id;
+    },
+    deleteUserGroup: function deleteUserGroup(record) {
+      var url = this.baseUrl + '/user-group/' + record.id;
+      var app = this;
+      this.$confirm({
+        title: 'Do you Want to delete ' + record.name + ' user-group?',
+        okType: 'danger',
+        onOk: function onOk() {
+          axios["delete"](url).then(function (response) {
+            if (response.data.success === true) {
+              app.$notification.error({
+                key: 'user-group.delete.success',
+                message: response.data.message
+              });
+            }
+
+            window.location.reload();
+          })["catch"](function (errors) {
+            app.$notification.error({
+              key: 'user-group.delete.error',
+              message: errors.message
+            });
+          });
+        },
+        onCancel: function onCancel() {// Do nothing
+        }
+      });
     }
   }
 });
@@ -137311,56 +137755,6 @@ module.exports = function(module) {
 
 /***/ }),
 
-/***/ "./vendor/avored/framework/resources/components/catalog/attribute/AttributeIndex.vue":
-/*!*******************************************************************************************!*\
-  !*** ./vendor/avored/framework/resources/components/catalog/attribute/AttributeIndex.vue ***!
-  \*******************************************************************************************/
-/*! exports provided: default */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _AttributeIndex_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./AttributeIndex.vue?vue&type=script&lang=js& */ "./vendor/avored/framework/resources/components/catalog/attribute/AttributeIndex.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
-var render, staticRenderFns
-
-
-
-
-/* normalize component */
-
-var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_1__["default"])(
-  _AttributeIndex_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"],
-  render,
-  staticRenderFns,
-  false,
-  null,
-  null,
-  null
-  
-)
-
-/* hot reload */
-if (false) { var api; }
-component.options.__file = "vendor/avored/framework/resources/components/catalog/attribute/AttributeIndex.vue"
-/* harmony default export */ __webpack_exports__["default"] = (component.exports);
-
-/***/ }),
-
-/***/ "./vendor/avored/framework/resources/components/catalog/attribute/AttributeIndex.vue?vue&type=script&lang=js&":
-/*!********************************************************************************************************************!*\
-  !*** ./vendor/avored/framework/resources/components/catalog/attribute/AttributeIndex.vue?vue&type=script&lang=js& ***!
-  \********************************************************************************************************************/
-/*! exports provided: default */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_AttributeIndex_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./AttributeIndex.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./vendor/avored/framework/resources/components/catalog/attribute/AttributeIndex.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_AttributeIndex_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
-
-/***/ }),
-
 /***/ "./vendor/avored/framework/resources/components/catalog/attribute/AttributeSave.vue":
 /*!******************************************************************************************!*\
   !*** ./vendor/avored/framework/resources/components/catalog/attribute/AttributeSave.vue ***!
@@ -137411,16 +137805,16 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
-/***/ "./vendor/avored/framework/resources/components/catalog/category/CategoryIndex.vue":
-/*!*****************************************************************************************!*\
-  !*** ./vendor/avored/framework/resources/components/catalog/category/CategoryIndex.vue ***!
-  \*****************************************************************************************/
+/***/ "./vendor/avored/framework/resources/components/catalog/attribute/AttributeTable.vue":
+/*!*******************************************************************************************!*\
+  !*** ./vendor/avored/framework/resources/components/catalog/attribute/AttributeTable.vue ***!
+  \*******************************************************************************************/
 /*! exports provided: default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _CategoryIndex_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./CategoryIndex.vue?vue&type=script&lang=js& */ "./vendor/avored/framework/resources/components/catalog/category/CategoryIndex.vue?vue&type=script&lang=js&");
+/* harmony import */ var _AttributeTable_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./AttributeTable.vue?vue&type=script&lang=js& */ "./vendor/avored/framework/resources/components/catalog/attribute/AttributeTable.vue?vue&type=script&lang=js&");
 /* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
 var render, staticRenderFns
 
@@ -137430,7 +137824,7 @@ var render, staticRenderFns
 /* normalize component */
 
 var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_1__["default"])(
-  _CategoryIndex_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"],
+  _AttributeTable_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"],
   render,
   staticRenderFns,
   false,
@@ -137442,22 +137836,22 @@ var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_
 
 /* hot reload */
 if (false) { var api; }
-component.options.__file = "vendor/avored/framework/resources/components/catalog/category/CategoryIndex.vue"
+component.options.__file = "vendor/avored/framework/resources/components/catalog/attribute/AttributeTable.vue"
 /* harmony default export */ __webpack_exports__["default"] = (component.exports);
 
 /***/ }),
 
-/***/ "./vendor/avored/framework/resources/components/catalog/category/CategoryIndex.vue?vue&type=script&lang=js&":
-/*!******************************************************************************************************************!*\
-  !*** ./vendor/avored/framework/resources/components/catalog/category/CategoryIndex.vue?vue&type=script&lang=js& ***!
-  \******************************************************************************************************************/
+/***/ "./vendor/avored/framework/resources/components/catalog/attribute/AttributeTable.vue?vue&type=script&lang=js&":
+/*!********************************************************************************************************************!*\
+  !*** ./vendor/avored/framework/resources/components/catalog/attribute/AttributeTable.vue?vue&type=script&lang=js& ***!
+  \********************************************************************************************************************/
 /*! exports provided: default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_CategoryIndex_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./CategoryIndex.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./vendor/avored/framework/resources/components/catalog/category/CategoryIndex.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_CategoryIndex_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_AttributeTable_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./AttributeTable.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./vendor/avored/framework/resources/components/catalog/attribute/AttributeTable.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_AttributeTable_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
 
 /***/ }),
 
@@ -137508,6 +137902,56 @@ component.options.__file = "vendor/avored/framework/resources/components/catalog
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_CategorySave_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./CategorySave.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./vendor/avored/framework/resources/components/catalog/category/CategorySave.vue?vue&type=script&lang=js&");
 /* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_CategorySave_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./vendor/avored/framework/resources/components/catalog/category/CategoryTable.vue":
+/*!*****************************************************************************************!*\
+  !*** ./vendor/avored/framework/resources/components/catalog/category/CategoryTable.vue ***!
+  \*****************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _CategoryTable_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./CategoryTable.vue?vue&type=script&lang=js& */ "./vendor/avored/framework/resources/components/catalog/category/CategoryTable.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+var render, staticRenderFns
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_1__["default"])(
+  _CategoryTable_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"],
+  render,
+  staticRenderFns,
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "vendor/avored/framework/resources/components/catalog/category/CategoryTable.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./vendor/avored/framework/resources/components/catalog/category/CategoryTable.vue?vue&type=script&lang=js&":
+/*!******************************************************************************************************************!*\
+  !*** ./vendor/avored/framework/resources/components/catalog/category/CategoryTable.vue?vue&type=script&lang=js& ***!
+  \******************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_CategoryTable_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./CategoryTable.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./vendor/avored/framework/resources/components/catalog/category/CategoryTable.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_CategoryTable_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
 
 /***/ }),
 
@@ -137611,56 +138055,6 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
-/***/ "./vendor/avored/framework/resources/components/catalog/property/PropertyIndex.vue":
-/*!*****************************************************************************************!*\
-  !*** ./vendor/avored/framework/resources/components/catalog/property/PropertyIndex.vue ***!
-  \*****************************************************************************************/
-/*! exports provided: default */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _PropertyIndex_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./PropertyIndex.vue?vue&type=script&lang=js& */ "./vendor/avored/framework/resources/components/catalog/property/PropertyIndex.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
-var render, staticRenderFns
-
-
-
-
-/* normalize component */
-
-var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_1__["default"])(
-  _PropertyIndex_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"],
-  render,
-  staticRenderFns,
-  false,
-  null,
-  null,
-  null
-  
-)
-
-/* hot reload */
-if (false) { var api; }
-component.options.__file = "vendor/avored/framework/resources/components/catalog/property/PropertyIndex.vue"
-/* harmony default export */ __webpack_exports__["default"] = (component.exports);
-
-/***/ }),
-
-/***/ "./vendor/avored/framework/resources/components/catalog/property/PropertyIndex.vue?vue&type=script&lang=js&":
-/*!******************************************************************************************************************!*\
-  !*** ./vendor/avored/framework/resources/components/catalog/property/PropertyIndex.vue?vue&type=script&lang=js& ***!
-  \******************************************************************************************************************/
-/*! exports provided: default */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_PropertyIndex_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./PropertyIndex.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./vendor/avored/framework/resources/components/catalog/property/PropertyIndex.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_PropertyIndex_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
-
-/***/ }),
-
 /***/ "./vendor/avored/framework/resources/components/catalog/property/PropertySave.vue":
 /*!****************************************************************************************!*\
   !*** ./vendor/avored/framework/resources/components/catalog/property/PropertySave.vue ***!
@@ -137708,6 +138102,56 @@ component.options.__file = "vendor/avored/framework/resources/components/catalog
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_PropertySave_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./PropertySave.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./vendor/avored/framework/resources/components/catalog/property/PropertySave.vue?vue&type=script&lang=js&");
 /* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_PropertySave_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./vendor/avored/framework/resources/components/catalog/property/PropertyTable.vue":
+/*!*****************************************************************************************!*\
+  !*** ./vendor/avored/framework/resources/components/catalog/property/PropertyTable.vue ***!
+  \*****************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _PropertyTable_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./PropertyTable.vue?vue&type=script&lang=js& */ "./vendor/avored/framework/resources/components/catalog/property/PropertyTable.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+var render, staticRenderFns
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_1__["default"])(
+  _PropertyTable_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"],
+  render,
+  staticRenderFns,
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "vendor/avored/framework/resources/components/catalog/property/PropertyTable.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./vendor/avored/framework/resources/components/catalog/property/PropertyTable.vue?vue&type=script&lang=js&":
+/*!******************************************************************************************************************!*\
+  !*** ./vendor/avored/framework/resources/components/catalog/property/PropertyTable.vue?vue&type=script&lang=js& ***!
+  \******************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_PropertyTable_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./PropertyTable.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./vendor/avored/framework/resources/components/catalog/property/PropertyTable.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_PropertyTable_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
 
 /***/ }),
 
@@ -137761,56 +138205,6 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
-/***/ "./vendor/avored/framework/resources/components/cms/page/PageIndex.vue":
-/*!*****************************************************************************!*\
-  !*** ./vendor/avored/framework/resources/components/cms/page/PageIndex.vue ***!
-  \*****************************************************************************/
-/*! exports provided: default */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _PageIndex_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./PageIndex.vue?vue&type=script&lang=js& */ "./vendor/avored/framework/resources/components/cms/page/PageIndex.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
-var render, staticRenderFns
-
-
-
-
-/* normalize component */
-
-var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_1__["default"])(
-  _PageIndex_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"],
-  render,
-  staticRenderFns,
-  false,
-  null,
-  null,
-  null
-  
-)
-
-/* hot reload */
-if (false) { var api; }
-component.options.__file = "vendor/avored/framework/resources/components/cms/page/PageIndex.vue"
-/* harmony default export */ __webpack_exports__["default"] = (component.exports);
-
-/***/ }),
-
-/***/ "./vendor/avored/framework/resources/components/cms/page/PageIndex.vue?vue&type=script&lang=js&":
-/*!******************************************************************************************************!*\
-  !*** ./vendor/avored/framework/resources/components/cms/page/PageIndex.vue?vue&type=script&lang=js& ***!
-  \******************************************************************************************************/
-/*! exports provided: default */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_PageIndex_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./PageIndex.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./vendor/avored/framework/resources/components/cms/page/PageIndex.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_PageIndex_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
-
-/***/ }),
-
 /***/ "./vendor/avored/framework/resources/components/cms/page/PageSave.vue":
 /*!****************************************************************************!*\
   !*** ./vendor/avored/framework/resources/components/cms/page/PageSave.vue ***!
@@ -137861,16 +138255,16 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
-/***/ "./vendor/avored/framework/resources/components/order/order-status/OrderStatusIndex.vue":
-/*!**********************************************************************************************!*\
-  !*** ./vendor/avored/framework/resources/components/order/order-status/OrderStatusIndex.vue ***!
-  \**********************************************************************************************/
+/***/ "./vendor/avored/framework/resources/components/cms/page/PageTable.vue":
+/*!*****************************************************************************!*\
+  !*** ./vendor/avored/framework/resources/components/cms/page/PageTable.vue ***!
+  \*****************************************************************************/
 /*! exports provided: default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _OrderStatusIndex_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./OrderStatusIndex.vue?vue&type=script&lang=js& */ "./vendor/avored/framework/resources/components/order/order-status/OrderStatusIndex.vue?vue&type=script&lang=js&");
+/* harmony import */ var _PageTable_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./PageTable.vue?vue&type=script&lang=js& */ "./vendor/avored/framework/resources/components/cms/page/PageTable.vue?vue&type=script&lang=js&");
 /* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
 var render, staticRenderFns
 
@@ -137880,7 +138274,7 @@ var render, staticRenderFns
 /* normalize component */
 
 var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_1__["default"])(
-  _OrderStatusIndex_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"],
+  _PageTable_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"],
   render,
   staticRenderFns,
   false,
@@ -137892,22 +138286,22 @@ var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_
 
 /* hot reload */
 if (false) { var api; }
-component.options.__file = "vendor/avored/framework/resources/components/order/order-status/OrderStatusIndex.vue"
+component.options.__file = "vendor/avored/framework/resources/components/cms/page/PageTable.vue"
 /* harmony default export */ __webpack_exports__["default"] = (component.exports);
 
 /***/ }),
 
-/***/ "./vendor/avored/framework/resources/components/order/order-status/OrderStatusIndex.vue?vue&type=script&lang=js&":
-/*!***********************************************************************************************************************!*\
-  !*** ./vendor/avored/framework/resources/components/order/order-status/OrderStatusIndex.vue?vue&type=script&lang=js& ***!
-  \***********************************************************************************************************************/
+/***/ "./vendor/avored/framework/resources/components/cms/page/PageTable.vue?vue&type=script&lang=js&":
+/*!******************************************************************************************************!*\
+  !*** ./vendor/avored/framework/resources/components/cms/page/PageTable.vue?vue&type=script&lang=js& ***!
+  \******************************************************************************************************/
 /*! exports provided: default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_OrderStatusIndex_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./OrderStatusIndex.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./vendor/avored/framework/resources/components/order/order-status/OrderStatusIndex.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_OrderStatusIndex_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_PageTable_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./PageTable.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./vendor/avored/framework/resources/components/cms/page/PageTable.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_PageTable_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
 
 /***/ }),
 
@@ -137958,6 +138352,56 @@ component.options.__file = "vendor/avored/framework/resources/components/order/o
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_OrderStatusSave_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./OrderStatusSave.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./vendor/avored/framework/resources/components/order/order-status/OrderStatusSave.vue?vue&type=script&lang=js&");
 /* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_OrderStatusSave_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./vendor/avored/framework/resources/components/order/order-status/OrderStatusTable.vue":
+/*!**********************************************************************************************!*\
+  !*** ./vendor/avored/framework/resources/components/order/order-status/OrderStatusTable.vue ***!
+  \**********************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _OrderStatusTable_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./OrderStatusTable.vue?vue&type=script&lang=js& */ "./vendor/avored/framework/resources/components/order/order-status/OrderStatusTable.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+var render, staticRenderFns
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_1__["default"])(
+  _OrderStatusTable_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"],
+  render,
+  staticRenderFns,
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "vendor/avored/framework/resources/components/order/order-status/OrderStatusTable.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./vendor/avored/framework/resources/components/order/order-status/OrderStatusTable.vue?vue&type=script&lang=js&":
+/*!***********************************************************************************************************************!*\
+  !*** ./vendor/avored/framework/resources/components/order/order-status/OrderStatusTable.vue?vue&type=script&lang=js& ***!
+  \***********************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_OrderStatusTable_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./OrderStatusTable.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./vendor/avored/framework/resources/components/order/order-status/OrderStatusTable.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_OrderStatusTable_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
 
 /***/ }),
 
@@ -138161,56 +138605,6 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
-/***/ "./vendor/avored/framework/resources/components/system/admin-user/AdminUserIndex.vue":
-/*!*******************************************************************************************!*\
-  !*** ./vendor/avored/framework/resources/components/system/admin-user/AdminUserIndex.vue ***!
-  \*******************************************************************************************/
-/*! exports provided: default */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _AdminUserIndex_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./AdminUserIndex.vue?vue&type=script&lang=js& */ "./vendor/avored/framework/resources/components/system/admin-user/AdminUserIndex.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
-var render, staticRenderFns
-
-
-
-
-/* normalize component */
-
-var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_1__["default"])(
-  _AdminUserIndex_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"],
-  render,
-  staticRenderFns,
-  false,
-  null,
-  null,
-  null
-  
-)
-
-/* hot reload */
-if (false) { var api; }
-component.options.__file = "vendor/avored/framework/resources/components/system/admin-user/AdminUserIndex.vue"
-/* harmony default export */ __webpack_exports__["default"] = (component.exports);
-
-/***/ }),
-
-/***/ "./vendor/avored/framework/resources/components/system/admin-user/AdminUserIndex.vue?vue&type=script&lang=js&":
-/*!********************************************************************************************************************!*\
-  !*** ./vendor/avored/framework/resources/components/system/admin-user/AdminUserIndex.vue?vue&type=script&lang=js& ***!
-  \********************************************************************************************************************/
-/*! exports provided: default */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_AdminUserIndex_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./AdminUserIndex.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./vendor/avored/framework/resources/components/system/admin-user/AdminUserIndex.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_AdminUserIndex_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
-
-/***/ }),
-
 /***/ "./vendor/avored/framework/resources/components/system/admin-user/AdminUserSave.vue":
 /*!******************************************************************************************!*\
   !*** ./vendor/avored/framework/resources/components/system/admin-user/AdminUserSave.vue ***!
@@ -138276,6 +138670,56 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_7_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_7_2_node_modules_vue_loader_lib_index_js_vue_loader_options_AdminUserSave_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_7_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_7_2_node_modules_vue_loader_lib_index_js_vue_loader_options_AdminUserSave_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0__);
 /* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_7_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_7_2_node_modules_vue_loader_lib_index_js_vue_loader_options_AdminUserSave_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0__) if(__WEBPACK_IMPORT_KEY__ !== 'default') (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_7_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_7_2_node_modules_vue_loader_lib_index_js_vue_loader_options_AdminUserSave_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
  /* harmony default export */ __webpack_exports__["default"] = (_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_7_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_7_2_node_modules_vue_loader_lib_index_js_vue_loader_options_AdminUserSave_vue_vue_type_style_index_0_lang_css___WEBPACK_IMPORTED_MODULE_0___default.a); 
+
+/***/ }),
+
+/***/ "./vendor/avored/framework/resources/components/system/admin-user/AdminUserTable.vue":
+/*!*******************************************************************************************!*\
+  !*** ./vendor/avored/framework/resources/components/system/admin-user/AdminUserTable.vue ***!
+  \*******************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _AdminUserTable_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./AdminUserTable.vue?vue&type=script&lang=js& */ "./vendor/avored/framework/resources/components/system/admin-user/AdminUserTable.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+var render, staticRenderFns
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_1__["default"])(
+  _AdminUserTable_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"],
+  render,
+  staticRenderFns,
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "vendor/avored/framework/resources/components/system/admin-user/AdminUserTable.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./vendor/avored/framework/resources/components/system/admin-user/AdminUserTable.vue?vue&type=script&lang=js&":
+/*!********************************************************************************************************************!*\
+  !*** ./vendor/avored/framework/resources/components/system/admin-user/AdminUserTable.vue?vue&type=script&lang=js& ***!
+  \********************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_AdminUserTable_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./AdminUserTable.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./vendor/avored/framework/resources/components/system/admin-user/AdminUserTable.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_AdminUserTable_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
 
 /***/ }),
 
@@ -138429,56 +138873,6 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
-/***/ "./vendor/avored/framework/resources/components/system/language/LanguageIndex.vue":
-/*!****************************************************************************************!*\
-  !*** ./vendor/avored/framework/resources/components/system/language/LanguageIndex.vue ***!
-  \****************************************************************************************/
-/*! exports provided: default */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _LanguageIndex_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./LanguageIndex.vue?vue&type=script&lang=js& */ "./vendor/avored/framework/resources/components/system/language/LanguageIndex.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
-var render, staticRenderFns
-
-
-
-
-/* normalize component */
-
-var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_1__["default"])(
-  _LanguageIndex_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"],
-  render,
-  staticRenderFns,
-  false,
-  null,
-  null,
-  null
-  
-)
-
-/* hot reload */
-if (false) { var api; }
-component.options.__file = "vendor/avored/framework/resources/components/system/language/LanguageIndex.vue"
-/* harmony default export */ __webpack_exports__["default"] = (component.exports);
-
-/***/ }),
-
-/***/ "./vendor/avored/framework/resources/components/system/language/LanguageIndex.vue?vue&type=script&lang=js&":
-/*!*****************************************************************************************************************!*\
-  !*** ./vendor/avored/framework/resources/components/system/language/LanguageIndex.vue?vue&type=script&lang=js& ***!
-  \*****************************************************************************************************************/
-/*! exports provided: default */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_LanguageIndex_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./LanguageIndex.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./vendor/avored/framework/resources/components/system/language/LanguageIndex.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_LanguageIndex_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
-
-/***/ }),
-
 /***/ "./vendor/avored/framework/resources/components/system/language/LanguageSave.vue":
 /*!***************************************************************************************!*\
   !*** ./vendor/avored/framework/resources/components/system/language/LanguageSave.vue ***!
@@ -138529,16 +138923,16 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
-/***/ "./vendor/avored/framework/resources/components/system/role/RoleIndex.vue":
-/*!********************************************************************************!*\
-  !*** ./vendor/avored/framework/resources/components/system/role/RoleIndex.vue ***!
-  \********************************************************************************/
+/***/ "./vendor/avored/framework/resources/components/system/language/LanguageTable.vue":
+/*!****************************************************************************************!*\
+  !*** ./vendor/avored/framework/resources/components/system/language/LanguageTable.vue ***!
+  \****************************************************************************************/
 /*! exports provided: default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _RoleIndex_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./RoleIndex.vue?vue&type=script&lang=js& */ "./vendor/avored/framework/resources/components/system/role/RoleIndex.vue?vue&type=script&lang=js&");
+/* harmony import */ var _LanguageTable_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./LanguageTable.vue?vue&type=script&lang=js& */ "./vendor/avored/framework/resources/components/system/language/LanguageTable.vue?vue&type=script&lang=js&");
 /* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
 var render, staticRenderFns
 
@@ -138548,7 +138942,7 @@ var render, staticRenderFns
 /* normalize component */
 
 var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_1__["default"])(
-  _RoleIndex_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"],
+  _LanguageTable_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"],
   render,
   staticRenderFns,
   false,
@@ -138560,22 +138954,22 @@ var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_
 
 /* hot reload */
 if (false) { var api; }
-component.options.__file = "vendor/avored/framework/resources/components/system/role/RoleIndex.vue"
+component.options.__file = "vendor/avored/framework/resources/components/system/language/LanguageTable.vue"
 /* harmony default export */ __webpack_exports__["default"] = (component.exports);
 
 /***/ }),
 
-/***/ "./vendor/avored/framework/resources/components/system/role/RoleIndex.vue?vue&type=script&lang=js&":
-/*!*********************************************************************************************************!*\
-  !*** ./vendor/avored/framework/resources/components/system/role/RoleIndex.vue?vue&type=script&lang=js& ***!
-  \*********************************************************************************************************/
+/***/ "./vendor/avored/framework/resources/components/system/language/LanguageTable.vue?vue&type=script&lang=js&":
+/*!*****************************************************************************************************************!*\
+  !*** ./vendor/avored/framework/resources/components/system/language/LanguageTable.vue?vue&type=script&lang=js& ***!
+  \*****************************************************************************************************************/
 /*! exports provided: default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_RoleIndex_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./RoleIndex.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./vendor/avored/framework/resources/components/system/role/RoleIndex.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_RoleIndex_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_LanguageTable_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./LanguageTable.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./vendor/avored/framework/resources/components/system/language/LanguageTable.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_LanguageTable_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
 
 /***/ }),
 
@@ -138629,16 +139023,16 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
-/***/ "./vendor/avored/framework/resources/components/system/state/StateIndex.vue":
-/*!**********************************************************************************!*\
-  !*** ./vendor/avored/framework/resources/components/system/state/StateIndex.vue ***!
-  \**********************************************************************************/
+/***/ "./vendor/avored/framework/resources/components/system/role/RoleTable.vue":
+/*!********************************************************************************!*\
+  !*** ./vendor/avored/framework/resources/components/system/role/RoleTable.vue ***!
+  \********************************************************************************/
 /*! exports provided: default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _StateIndex_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./StateIndex.vue?vue&type=script&lang=js& */ "./vendor/avored/framework/resources/components/system/state/StateIndex.vue?vue&type=script&lang=js&");
+/* harmony import */ var _RoleTable_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./RoleTable.vue?vue&type=script&lang=js& */ "./vendor/avored/framework/resources/components/system/role/RoleTable.vue?vue&type=script&lang=js&");
 /* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
 var render, staticRenderFns
 
@@ -138648,7 +139042,7 @@ var render, staticRenderFns
 /* normalize component */
 
 var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_1__["default"])(
-  _StateIndex_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"],
+  _RoleTable_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"],
   render,
   staticRenderFns,
   false,
@@ -138660,22 +139054,22 @@ var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_
 
 /* hot reload */
 if (false) { var api; }
-component.options.__file = "vendor/avored/framework/resources/components/system/state/StateIndex.vue"
+component.options.__file = "vendor/avored/framework/resources/components/system/role/RoleTable.vue"
 /* harmony default export */ __webpack_exports__["default"] = (component.exports);
 
 /***/ }),
 
-/***/ "./vendor/avored/framework/resources/components/system/state/StateIndex.vue?vue&type=script&lang=js&":
-/*!***********************************************************************************************************!*\
-  !*** ./vendor/avored/framework/resources/components/system/state/StateIndex.vue?vue&type=script&lang=js& ***!
-  \***********************************************************************************************************/
+/***/ "./vendor/avored/framework/resources/components/system/role/RoleTable.vue?vue&type=script&lang=js&":
+/*!*********************************************************************************************************!*\
+  !*** ./vendor/avored/framework/resources/components/system/role/RoleTable.vue?vue&type=script&lang=js& ***!
+  \*********************************************************************************************************/
 /*! exports provided: default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_StateIndex_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./StateIndex.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./vendor/avored/framework/resources/components/system/state/StateIndex.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_StateIndex_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_RoleTable_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./RoleTable.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./vendor/avored/framework/resources/components/system/role/RoleTable.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_RoleTable_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
 
 /***/ }),
 
@@ -138729,16 +139123,16 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
-/***/ "./vendor/avored/framework/resources/components/system/tax-group/TaxGroupIndex.vue":
-/*!*****************************************************************************************!*\
-  !*** ./vendor/avored/framework/resources/components/system/tax-group/TaxGroupIndex.vue ***!
-  \*****************************************************************************************/
+/***/ "./vendor/avored/framework/resources/components/system/state/StateTable.vue":
+/*!**********************************************************************************!*\
+  !*** ./vendor/avored/framework/resources/components/system/state/StateTable.vue ***!
+  \**********************************************************************************/
 /*! exports provided: default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _TaxGroupIndex_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./TaxGroupIndex.vue?vue&type=script&lang=js& */ "./vendor/avored/framework/resources/components/system/tax-group/TaxGroupIndex.vue?vue&type=script&lang=js&");
+/* harmony import */ var _StateTable_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./StateTable.vue?vue&type=script&lang=js& */ "./vendor/avored/framework/resources/components/system/state/StateTable.vue?vue&type=script&lang=js&");
 /* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
 var render, staticRenderFns
 
@@ -138748,7 +139142,7 @@ var render, staticRenderFns
 /* normalize component */
 
 var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_1__["default"])(
-  _TaxGroupIndex_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"],
+  _StateTable_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"],
   render,
   staticRenderFns,
   false,
@@ -138760,22 +139154,22 @@ var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_
 
 /* hot reload */
 if (false) { var api; }
-component.options.__file = "vendor/avored/framework/resources/components/system/tax-group/TaxGroupIndex.vue"
+component.options.__file = "vendor/avored/framework/resources/components/system/state/StateTable.vue"
 /* harmony default export */ __webpack_exports__["default"] = (component.exports);
 
 /***/ }),
 
-/***/ "./vendor/avored/framework/resources/components/system/tax-group/TaxGroupIndex.vue?vue&type=script&lang=js&":
-/*!******************************************************************************************************************!*\
-  !*** ./vendor/avored/framework/resources/components/system/tax-group/TaxGroupIndex.vue?vue&type=script&lang=js& ***!
-  \******************************************************************************************************************/
+/***/ "./vendor/avored/framework/resources/components/system/state/StateTable.vue?vue&type=script&lang=js&":
+/*!***********************************************************************************************************!*\
+  !*** ./vendor/avored/framework/resources/components/system/state/StateTable.vue?vue&type=script&lang=js& ***!
+  \***********************************************************************************************************/
 /*! exports provided: default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_TaxGroupIndex_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./TaxGroupIndex.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./vendor/avored/framework/resources/components/system/tax-group/TaxGroupIndex.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_TaxGroupIndex_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_StateTable_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./StateTable.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./vendor/avored/framework/resources/components/system/state/StateTable.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_StateTable_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
 
 /***/ }),
 
@@ -138829,16 +139223,16 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
-/***/ "./vendor/avored/framework/resources/components/system/tax-rate/TaxRateIndex.vue":
-/*!***************************************************************************************!*\
-  !*** ./vendor/avored/framework/resources/components/system/tax-rate/TaxRateIndex.vue ***!
-  \***************************************************************************************/
+/***/ "./vendor/avored/framework/resources/components/system/tax-group/TaxGroupTable.vue":
+/*!*****************************************************************************************!*\
+  !*** ./vendor/avored/framework/resources/components/system/tax-group/TaxGroupTable.vue ***!
+  \*****************************************************************************************/
 /*! exports provided: default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _TaxRateIndex_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./TaxRateIndex.vue?vue&type=script&lang=js& */ "./vendor/avored/framework/resources/components/system/tax-rate/TaxRateIndex.vue?vue&type=script&lang=js&");
+/* harmony import */ var _TaxGroupTable_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./TaxGroupTable.vue?vue&type=script&lang=js& */ "./vendor/avored/framework/resources/components/system/tax-group/TaxGroupTable.vue?vue&type=script&lang=js&");
 /* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
 var render, staticRenderFns
 
@@ -138848,7 +139242,7 @@ var render, staticRenderFns
 /* normalize component */
 
 var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_1__["default"])(
-  _TaxRateIndex_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"],
+  _TaxGroupTable_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"],
   render,
   staticRenderFns,
   false,
@@ -138860,22 +139254,22 @@ var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_
 
 /* hot reload */
 if (false) { var api; }
-component.options.__file = "vendor/avored/framework/resources/components/system/tax-rate/TaxRateIndex.vue"
+component.options.__file = "vendor/avored/framework/resources/components/system/tax-group/TaxGroupTable.vue"
 /* harmony default export */ __webpack_exports__["default"] = (component.exports);
 
 /***/ }),
 
-/***/ "./vendor/avored/framework/resources/components/system/tax-rate/TaxRateIndex.vue?vue&type=script&lang=js&":
-/*!****************************************************************************************************************!*\
-  !*** ./vendor/avored/framework/resources/components/system/tax-rate/TaxRateIndex.vue?vue&type=script&lang=js& ***!
-  \****************************************************************************************************************/
+/***/ "./vendor/avored/framework/resources/components/system/tax-group/TaxGroupTable.vue?vue&type=script&lang=js&":
+/*!******************************************************************************************************************!*\
+  !*** ./vendor/avored/framework/resources/components/system/tax-group/TaxGroupTable.vue?vue&type=script&lang=js& ***!
+  \******************************************************************************************************************/
 /*! exports provided: default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_TaxRateIndex_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./TaxRateIndex.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./vendor/avored/framework/resources/components/system/tax-rate/TaxRateIndex.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_TaxRateIndex_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_TaxGroupTable_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./TaxGroupTable.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./vendor/avored/framework/resources/components/system/tax-group/TaxGroupTable.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_TaxGroupTable_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
 
 /***/ }),
 
@@ -138929,16 +139323,16 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
-/***/ "./vendor/avored/framework/resources/components/user/user-group/UserGroupIndex.vue":
-/*!*****************************************************************************************!*\
-  !*** ./vendor/avored/framework/resources/components/user/user-group/UserGroupIndex.vue ***!
-  \*****************************************************************************************/
+/***/ "./vendor/avored/framework/resources/components/system/tax-rate/TaxRateTable.vue":
+/*!***************************************************************************************!*\
+  !*** ./vendor/avored/framework/resources/components/system/tax-rate/TaxRateTable.vue ***!
+  \***************************************************************************************/
 /*! exports provided: default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _UserGroupIndex_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./UserGroupIndex.vue?vue&type=script&lang=js& */ "./vendor/avored/framework/resources/components/user/user-group/UserGroupIndex.vue?vue&type=script&lang=js&");
+/* harmony import */ var _TaxRateTable_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./TaxRateTable.vue?vue&type=script&lang=js& */ "./vendor/avored/framework/resources/components/system/tax-rate/TaxRateTable.vue?vue&type=script&lang=js&");
 /* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
 var render, staticRenderFns
 
@@ -138948,7 +139342,7 @@ var render, staticRenderFns
 /* normalize component */
 
 var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_1__["default"])(
-  _UserGroupIndex_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"],
+  _TaxRateTable_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"],
   render,
   staticRenderFns,
   false,
@@ -138960,22 +139354,22 @@ var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_
 
 /* hot reload */
 if (false) { var api; }
-component.options.__file = "vendor/avored/framework/resources/components/user/user-group/UserGroupIndex.vue"
+component.options.__file = "vendor/avored/framework/resources/components/system/tax-rate/TaxRateTable.vue"
 /* harmony default export */ __webpack_exports__["default"] = (component.exports);
 
 /***/ }),
 
-/***/ "./vendor/avored/framework/resources/components/user/user-group/UserGroupIndex.vue?vue&type=script&lang=js&":
-/*!******************************************************************************************************************!*\
-  !*** ./vendor/avored/framework/resources/components/user/user-group/UserGroupIndex.vue?vue&type=script&lang=js& ***!
-  \******************************************************************************************************************/
+/***/ "./vendor/avored/framework/resources/components/system/tax-rate/TaxRateTable.vue?vue&type=script&lang=js&":
+/*!****************************************************************************************************************!*\
+  !*** ./vendor/avored/framework/resources/components/system/tax-rate/TaxRateTable.vue?vue&type=script&lang=js& ***!
+  \****************************************************************************************************************/
 /*! exports provided: default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_UserGroupIndex_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./UserGroupIndex.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./vendor/avored/framework/resources/components/user/user-group/UserGroupIndex.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_UserGroupIndex_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_TaxRateTable_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./TaxRateTable.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./vendor/avored/framework/resources/components/system/tax-rate/TaxRateTable.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_TaxRateTable_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
 
 /***/ }),
 
@@ -139029,6 +139423,56 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./vendor/avored/framework/resources/components/user/user-group/UserGroupTable.vue":
+/*!*****************************************************************************************!*\
+  !*** ./vendor/avored/framework/resources/components/user/user-group/UserGroupTable.vue ***!
+  \*****************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _UserGroupTable_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./UserGroupTable.vue?vue&type=script&lang=js& */ "./vendor/avored/framework/resources/components/user/user-group/UserGroupTable.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+var render, staticRenderFns
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_1__["default"])(
+  _UserGroupTable_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"],
+  render,
+  staticRenderFns,
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "vendor/avored/framework/resources/components/user/user-group/UserGroupTable.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./vendor/avored/framework/resources/components/user/user-group/UserGroupTable.vue?vue&type=script&lang=js&":
+/*!******************************************************************************************************************!*\
+  !*** ./vendor/avored/framework/resources/components/user/user-group/UserGroupTable.vue?vue&type=script&lang=js& ***!
+  \******************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_UserGroupTable_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./UserGroupTable.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./vendor/avored/framework/resources/components/user/user-group/UserGroupTable.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_UserGroupTable_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
 /***/ "./vendor/avored/framework/resources/js/app.js":
 /*!*****************************************************!*\
   !*** ./vendor/avored/framework/resources/js/app.js ***!
@@ -139067,35 +139511,35 @@ window.Vue = __webpack_require__(/*! vue */ "./node_modules/vue/dist/vue.common.
 Vue.use(ant_design_vue__WEBPACK_IMPORTED_MODULE_0__["default"]);
 Vue.use(vue_quill_editor__WEBPACK_IMPORTED_MODULE_1___default.a);
 Vue.component('order-table', __webpack_require__(/*! ../components/order/order/OrderTable.vue */ "./vendor/avored/framework/resources/components/order/order/OrderTable.vue")["default"]);
-Vue.component('language-table', __webpack_require__(/*! ../components/system/language/LanguageIndex.vue */ "./vendor/avored/framework/resources/components/system/language/LanguageIndex.vue")["default"]);
+Vue.component('language-table', __webpack_require__(/*! ../components/system/language/LanguageTable.vue */ "./vendor/avored/framework/resources/components/system/language/LanguageTable.vue")["default"]);
 Vue.component('language-save', __webpack_require__(/*! ../components/system/language/LanguageSave.vue */ "./vendor/avored/framework/resources/components/system/language/LanguageSave.vue")["default"]);
-Vue.component('user-group-table', __webpack_require__(/*! ../components/user/user-group/UserGroupIndex.vue */ "./vendor/avored/framework/resources/components/user/user-group/UserGroupIndex.vue")["default"]);
+Vue.component('user-group-table', __webpack_require__(/*! ../components/user/user-group/UserGroupTable.vue */ "./vendor/avored/framework/resources/components/user/user-group/UserGroupTable.vue")["default"]);
 Vue.component('user-group-save', __webpack_require__(/*! ../components/user/user-group/UserGroupSave.vue */ "./vendor/avored/framework/resources/components/user/user-group/UserGroupSave.vue")["default"]);
-Vue.component('tax-group-table', __webpack_require__(/*! ../components/system/tax-group/TaxGroupIndex.vue */ "./vendor/avored/framework/resources/components/system/tax-group/TaxGroupIndex.vue")["default"]);
+Vue.component('tax-group-table', __webpack_require__(/*! ../components/system/tax-group/TaxGroupTable.vue */ "./vendor/avored/framework/resources/components/system/tax-group/TaxGroupTable.vue")["default"]);
 Vue.component('tax-group-save', __webpack_require__(/*! ../components/system/tax-group/TaxGroupSave.vue */ "./vendor/avored/framework/resources/components/system/tax-group/TaxGroupSave.vue")["default"]);
-Vue.component('tax-rate-table', __webpack_require__(/*! ../components/system/tax-rate/TaxRateIndex.vue */ "./vendor/avored/framework/resources/components/system/tax-rate/TaxRateIndex.vue")["default"]);
+Vue.component('tax-rate-table', __webpack_require__(/*! ../components/system/tax-rate/TaxRateTable.vue */ "./vendor/avored/framework/resources/components/system/tax-rate/TaxRateTable.vue")["default"]);
 Vue.component('tax-rate-save', __webpack_require__(/*! ../components/system/tax-rate/TaxRateSave.vue */ "./vendor/avored/framework/resources/components/system/tax-rate/TaxRateSave.vue")["default"]);
-Vue.component('attribute-table', __webpack_require__(/*! ../components/catalog/attribute/AttributeIndex.vue */ "./vendor/avored/framework/resources/components/catalog/attribute/AttributeIndex.vue")["default"]);
+Vue.component('attribute-table', __webpack_require__(/*! ../components/catalog/attribute/AttributeTable.vue */ "./vendor/avored/framework/resources/components/catalog/attribute/AttributeTable.vue")["default"]);
 Vue.component('attribute-save', __webpack_require__(/*! ../components/catalog/attribute/AttributeSave.vue */ "./vendor/avored/framework/resources/components/catalog/attribute/AttributeSave.vue")["default"]);
-Vue.component('property-table', __webpack_require__(/*! ../components/catalog/property/PropertyIndex.vue */ "./vendor/avored/framework/resources/components/catalog/property/PropertyIndex.vue")["default"]);
+Vue.component('property-table', __webpack_require__(/*! ../components/catalog/property/PropertyTable.vue */ "./vendor/avored/framework/resources/components/catalog/property/PropertyTable.vue")["default"]);
 Vue.component('property-save', __webpack_require__(/*! ../components/catalog/property/PropertySave.vue */ "./vendor/avored/framework/resources/components/catalog/property/PropertySave.vue")["default"]);
 Vue.component('product-table', __webpack_require__(/*! ../components/catalog/product/ProductIndex.vue */ "./vendor/avored/framework/resources/components/catalog/product/ProductIndex.vue")["default"]);
 Vue.component('product-save', __webpack_require__(/*! ../components/catalog/product/ProductSave.vue */ "./vendor/avored/framework/resources/components/catalog/product/ProductSave.vue")["default"]);
-Vue.component('state-table', __webpack_require__(/*! ../components/system/state/StateIndex.vue */ "./vendor/avored/framework/resources/components/system/state/StateIndex.vue")["default"]);
+Vue.component('state-table', __webpack_require__(/*! ../components/system/state/StateTable.vue */ "./vendor/avored/framework/resources/components/system/state/StateTable.vue")["default"]);
 Vue.component('state-save', __webpack_require__(/*! ../components/system/state/StateSave.vue */ "./vendor/avored/framework/resources/components/system/state/StateSave.vue")["default"]);
 Vue.component('currency-table', __webpack_require__(/*! ../components/system/currency/CurrencyIndex.vue */ "./vendor/avored/framework/resources/components/system/currency/CurrencyIndex.vue")["default"]);
 Vue.component('currency-save', __webpack_require__(/*! ../components/system/currency/CurrencySave.vue */ "./vendor/avored/framework/resources/components/system/currency/CurrencySave.vue")["default"]);
-Vue.component('category-table', __webpack_require__(/*! ../components/catalog/category/CategoryIndex.vue */ "./vendor/avored/framework/resources/components/catalog/category/CategoryIndex.vue")["default"]);
+Vue.component('category-table', __webpack_require__(/*! ../components/catalog/category/CategoryTable.vue */ "./vendor/avored/framework/resources/components/catalog/category/CategoryTable.vue")["default"]);
 Vue.component('category-save', __webpack_require__(/*! ../components/catalog/category/CategorySave.vue */ "./vendor/avored/framework/resources/components/catalog/category/CategorySave.vue")["default"]);
 Vue.component('configuration-save', __webpack_require__(/*! ../components/system/configuration/ConfigurationSave.vue */ "./vendor/avored/framework/resources/components/system/configuration/ConfigurationSave.vue")["default"]);
 Vue.component('menu-save', __webpack_require__(/*! ../components/cms/menu/MenuSave.vue */ "./vendor/avored/framework/resources/components/cms/menu/MenuSave.vue")["default"]);
-Vue.component('page-table', __webpack_require__(/*! ../components/cms/page/PageIndex.vue */ "./vendor/avored/framework/resources/components/cms/page/PageIndex.vue")["default"]);
+Vue.component('page-table', __webpack_require__(/*! ../components/cms/page/PageTable.vue */ "./vendor/avored/framework/resources/components/cms/page/PageTable.vue")["default"]);
 Vue.component('page-save', __webpack_require__(/*! ../components/cms/page/PageSave.vue */ "./vendor/avored/framework/resources/components/cms/page/PageSave.vue")["default"]);
-Vue.component('order-status-table', __webpack_require__(/*! ../components/order/order-status/OrderStatusIndex.vue */ "./vendor/avored/framework/resources/components/order/order-status/OrderStatusIndex.vue")["default"]);
+Vue.component('order-status-table', __webpack_require__(/*! ../components/order/order-status/OrderStatusTable.vue */ "./vendor/avored/framework/resources/components/order/order-status/OrderStatusTable.vue")["default"]);
 Vue.component('order-status-save', __webpack_require__(/*! ../components/order/order-status/OrderStatusSave.vue */ "./vendor/avored/framework/resources/components/order/order-status/OrderStatusSave.vue")["default"]);
-Vue.component('role-index', __webpack_require__(/*! ../components/system/role/RoleIndex.vue */ "./vendor/avored/framework/resources/components/system/role/RoleIndex.vue")["default"]);
+Vue.component('role-index', __webpack_require__(/*! ../components/system/role/RoleTable.vue */ "./vendor/avored/framework/resources/components/system/role/RoleTable.vue")["default"]);
 Vue.component('system-role-save', __webpack_require__(/*! ../components/system/role/RoleSave.vue */ "./vendor/avored/framework/resources/components/system/role/RoleSave.vue")["default"]);
-Vue.component('admin-user-table', __webpack_require__(/*! ../components/system/admin-user/AdminUserIndex.vue */ "./vendor/avored/framework/resources/components/system/admin-user/AdminUserIndex.vue")["default"]);
+Vue.component('admin-user-table', __webpack_require__(/*! ../components/system/admin-user/AdminUserTable.vue */ "./vendor/avored/framework/resources/components/system/admin-user/AdminUserTable.vue")["default"]);
 Vue.component('admin-user-save', __webpack_require__(/*! ../components/system/admin-user/AdminUserSave.vue */ "./vendor/avored/framework/resources/components/system/admin-user/AdminUserSave.vue")["default"]);
 Vue.component('avored-layout', __webpack_require__(/*! ../components/system/Layout.vue */ "./vendor/avored/framework/resources/components/system/Layout.vue")["default"]);
 Vue.component('avored-flash', __webpack_require__(/*! ../components/system/Flash.vue */ "./vendor/avored/framework/resources/components/system/Flash.vue")["default"]);
