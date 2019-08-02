@@ -66330,32 +66330,12 @@ function mergeFn (a, b) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-var listData = [];
-
-for (var i = 0; i < 3; i++) {
-  listData.push({
-    href: 'https://vue.ant.design/',
-    title: "ant design vue part ".concat(i),
-    avatar: 'https://zos.alipayobjects.com/rmsportal/ODTLcjxAfvqbxHnVXCYX.png',
-    description: 'Ant Design, a design language for background applications, is refined by Ant UED Team.',
-    content: 'We supply a series of design principles, practical patterns and high quality design resources (Sketch and Axure), to help people create their product prototypes beautifully and efficiently.'
-  });
-}
-
 /* harmony default export */ __webpack_exports__["default"] = ({
+  props: ['items'],
   data: function data() {
-    return {
-      listData: listData,
-      actions: [{
-        type: 'edit'
-      }, {
-        type: 'delete'
-      }]
-    };
+    return {};
   },
-  mounted: function mounted() {
-    console.log('Component mounted.');
-  }
+  mounted: function mounted() {}
 });
 
 /***/ }),
@@ -66446,6 +66426,7 @@ __webpack_require__.r(__webpack_exports__);
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony default export */ __webpack_exports__["default"] = ({
+  props: ['items'],
   data: function data() {
     return {
       form: this.$form.createForm(this),
@@ -66504,24 +66485,34 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var lodash_isNil__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(lodash_isNil__WEBPACK_IMPORTED_MODULE_0__);
 
 /* harmony default export */ __webpack_exports__["default"] = ({
+  props: ['product'],
   data: function data() {
     return {
       qty: 1,
-      attributes: {}
+      attributes: {},
+      price: 0,
+      productQty: 0
     };
   },
   methods: {
     changeQty: function changeQty(value) {
       this.qty = value;
     },
-    changeAttributeVariable: function changeAttributeVariable(value) {
+    changeAttributeVariable: function changeAttributeVariable(value, $event) {
+      var variableProduct = JSON.parse($event.data.attrs['data-product']);
+      this.price = variableProduct['price'];
+      this.productQty = variableProduct['qty'];
+
       if (lodash_isNil__WEBPACK_IMPORTED_MODULE_0___default()(this.attributes['attribute_value_id'])) {
         this.attributes['attribute_value_id'] = [];
       }
 
       this.attributes['attribute_value_id'].push(value);
-      console.log(value);
     }
+  },
+  mounted: function mounted() {
+    this.price = this.product['price'];
+    this.productQty = this.product['qty'];
   }
 });
 
