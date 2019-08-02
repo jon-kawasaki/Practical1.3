@@ -68082,7 +68082,8 @@ var id = 0;
   data: function data() {
     return {
       attributeForm: this.$form.createForm(this),
-      dropdownOptions: []
+      dropdownOptions: [],
+      display_as: ''
     };
   },
   methods: {
@@ -68092,6 +68093,12 @@ var id = 0;
           e.preventDefault();
         }
       });
+    },
+    imageSelected: function imageSelected(info) {
+      console.log(info);
+    },
+    displayAsChange: function displayAsChange(val) {
+      this.display_as = val;
     },
     cancelAttribute: function cancelAttribute() {
       window.location = this.baseUrl + '/attribute';
@@ -68116,6 +68123,9 @@ var id = 0;
     },
     dropdown_options: function dropdown_options(index) {
       return 'dropdown_option[' + index + ']';
+    },
+    dropdown_options_image: function dropdown_options_image(index) {
+      return 'dropdown_option_image[' + index + ']';
     }
   },
   mounted: function mounted() {

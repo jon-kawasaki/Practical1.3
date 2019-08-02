@@ -66330,32 +66330,12 @@ function mergeFn (a, b) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-var listData = [];
-
-for (var i = 0; i < 3; i++) {
-  listData.push({
-    href: 'https://vue.ant.design/',
-    title: "ant design vue part ".concat(i),
-    avatar: 'https://zos.alipayobjects.com/rmsportal/ODTLcjxAfvqbxHnVXCYX.png',
-    description: 'Ant Design, a design language for background applications, is refined by Ant UED Team.',
-    content: 'We supply a series of design principles, practical patterns and high quality design resources (Sketch and Axure), to help people create their product prototypes beautifully and efficiently.'
-  });
-}
-
 /* harmony default export */ __webpack_exports__["default"] = ({
+  props: ['items'],
   data: function data() {
-    return {
-      listData: listData,
-      actions: [{
-        type: 'edit'
-      }, {
-        type: 'delete'
-      }]
-    };
+    return {};
   },
-  mounted: function mounted() {
-    console.log('Component mounted.');
-  }
+  mounted: function mounted() {}
 });
 
 /***/ }),
@@ -66446,6 +66426,7 @@ __webpack_require__.r(__webpack_exports__);
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony default export */ __webpack_exports__["default"] = ({
+  props: ['items'],
   data: function data() {
     return {
       form: this.$form.createForm(this),
