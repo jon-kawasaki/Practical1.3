@@ -115050,9 +115050,9 @@ var render = function() {
               menu.submenus.length > 0
                 ? _c(
                     "a-sub-menu",
-                    { key: menu.id },
+                    { key: "submenu" + menu.id, attrs: { title: menu.name } },
                     [
-                      _c("span", { attrs: { slot: "title" }, slot: "title" }, [
+                      _c("a-menu-item", { key: menu.id }, [
                         _c("a", { attrs: { href: menu.url } }, [
                           _vm._v(
                             "\n                    " +
