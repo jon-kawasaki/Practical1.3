@@ -69087,7 +69087,7 @@ __webpack_require__.r(__webpack_exports__);
 
     if (!lodash_isNil__WEBPACK_IMPORTED_MODULE_0___default()(this.propMenus)) {
       this.propMenus.forEach(function (ele) {
-        return _this.menus.push(ele);
+        _this.menus.push(ele);
       });
     }
 
@@ -69561,6 +69561,15 @@ var columns = [{
     },
     changeStatusDropdown: function changeStatusDropdown(val) {
       this.changeStatusId = val;
+    },
+    downloadOrderAction: function downloadOrderAction(record) {
+      return this.baseUrl + '/order-download-invoice/' + record.id;
+    },
+    emailInvoiceOrderAction: function emailInvoiceOrderAction(record) {
+      return this.baseUrl + '/order-email-invoice/' + record.id;
+    },
+    shippingLabelOrderAction: function shippingLabelOrderAction(record) {
+      return this.baseUrl + '/order-shipping-label/' + record.id;
     },
     onChangeStatus: function onChangeStatus(record) {
       var data = {
