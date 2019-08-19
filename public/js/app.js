@@ -66572,7 +66572,7 @@ __webpack_require__.r(__webpack_exports__);
     return {
       form: this.$form.createForm(this),
       submitStatus: false,
-      newAccount: false,
+      newAccount: true,
       useDifferentBillingAddress: false,
       paymentOption: '',
       shippingOption: '',
@@ -66595,7 +66595,9 @@ __webpack_require__.r(__webpack_exports__);
     shippingCountryOptionChange: function shippingCountryOptionChange(val) {
       this.shippingCountry = val;
     },
-    billingCountryOptionChange: function billingCountryOptionChange(val) {},
+    billingCountryOptionChange: function billingCountryOptionChange(val) {
+      this.billingCountry = val;
+    },
     newAccountSwitchChange: function newAccountSwitchChange(val) {
       this.newAccount = val;
     },
