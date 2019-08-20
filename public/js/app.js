@@ -66566,14 +66566,21 @@ __webpack_require__.r(__webpack_exports__);
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
+/* harmony import */ var lodash_isNil__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! lodash/isNil */ "./node_modules/lodash/isNil.js");
+/* harmony import */ var lodash_isNil__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(lodash_isNil__WEBPACK_IMPORTED_MODULE_0__);
+
 /* harmony default export */ __webpack_exports__["default"] = ({
-  props: ['items'],
+  props: ['items', 'addresses'],
   data: function data() {
     return {
       form: this.$form.createForm(this),
       submitStatus: false,
       newAccount: true,
       useDifferentBillingAddress: false,
+      billingAddresses: [],
+      shippingAddresses: [],
+      selectedShippingAddress: null,
+      selectedBillingAddress: null,
       paymentOption: '',
       shippingOption: '',
       shippingCountry: 0,
@@ -66609,6 +66616,35 @@ __webpack_require__.r(__webpack_exports__);
     },
     handleShippingChange: function handleShippingChange(e, val) {
       this.shippingOption = val;
+    },
+    changeSelectedShippingAddress: function changeSelectedShippingAddress(val) {
+      this.selectedShippingAddress = this.shippingAddresses[val];
+    },
+    changeSelectedBillingAddress: function changeSelectedBillingAddress(val) {
+      this.selectedBillingAddress = this.billingAddresses[val];
+    }
+  },
+  mounted: function mounted() {
+    var _this2 = this;
+
+    if (!lodash_isNil__WEBPACK_IMPORTED_MODULE_0___default()(this.addresses)) {
+      this.addresses.forEach(function (address) {
+        if (address.type === 'SHIPPING') {
+          _this2.shippingAddresses.push(address);
+
+          if (lodash_isNil__WEBPACK_IMPORTED_MODULE_0___default()(_this2.selectedShippingAddress)) {
+            _this2.selectedShippingAddress = address;
+          }
+        }
+
+        if (address.type === 'BILLING') {
+          _this2.billingAddresses.push(address);
+
+          if (lodash_isNil__WEBPACK_IMPORTED_MODULE_0___default()(_this2.selectedBillingAddress)) {
+            _this2.selectedBillingAddress = address;
+          }
+        }
+      });
     }
   }
 });
@@ -127534,13 +127570,14 @@ __webpack_require__.r(__webpack_exports__);
 /*!***********************************************!*\
   !*** ./resources/components/CheckoutPage.vue ***!
   \***********************************************/
-/*! exports provided: default */
+/*! no static exports found */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _CheckoutPage_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./CheckoutPage.vue?vue&type=script&lang=js& */ "./resources/components/CheckoutPage.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport *//* harmony import */ var _CheckoutPage_vue_vue_type_style_index_0_lang_less___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./CheckoutPage.vue?vue&type=style&index=0&lang=less& */ "./resources/components/CheckoutPage.vue?vue&type=style&index=0&lang=less&");
+/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _CheckoutPage_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__) if(__WEBPACK_IMPORT_KEY__ !== 'default') (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _CheckoutPage_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
+/* harmony import */ var _CheckoutPage_vue_vue_type_style_index_0_lang_less___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./CheckoutPage.vue?vue&type=style&index=0&lang=less& */ "./resources/components/CheckoutPage.vue?vue&type=style&index=0&lang=less&");
 /* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
 var render, staticRenderFns
 
@@ -127572,7 +127609,7 @@ component.options.__file = "resources/components/CheckoutPage.vue"
 /*!************************************************************************!*\
   !*** ./resources/components/CheckoutPage.vue?vue&type=script&lang=js& ***!
   \************************************************************************/
-/*! exports provided: default */
+/*! no static exports found */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
