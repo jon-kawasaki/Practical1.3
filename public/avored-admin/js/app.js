@@ -68171,7 +68171,10 @@ var id = 0;
     return {
       attributeForm: this.$form.createForm(this),
       dropdownOptions: [],
-      display_as: ''
+      image_path_lists: [],
+      headers: {},
+      display_as: '',
+      fields: ['name', 'slug', 'display_as']
     };
   },
   methods: {
@@ -68182,8 +68185,27 @@ var id = 0;
         }
       });
     },
-    imageSelected: function imageSelected(info) {
-      console.log(info);
+    imagePathName: function imagePathName(path) {
+      var name = "dropdown_option[";
+      Object.keys(path).forEach(function (key) {
+        name += key;
+      });
+      name += "][path]";
+      return name;
+    },
+    imagePathValue: function imagePathValue(path) {
+      var value = "";
+      Object.keys(path).forEach(function (key) {
+        value += path[key];
+      });
+      return value;
+    },
+    handleUploadImageChange: function handleUploadImageChange(info, record) {
+      if (info.file.status == "done") {
+        var object = {};
+        object[record] = info.file.response.path;
+        this.image_path_lists.push(object);
+      }
     },
     displayAsChange: function displayAsChange(val) {
       this.display_as = val;
@@ -68209,8 +68231,21 @@ var id = 0;
         this.dropdownOptions.splice(index, 1);
       }
     },
-    dropdown_options: function dropdown_options(index) {
-      return 'dropdown_option[' + index + ']';
+    getDefaultFile: function getDefaultFile(record) {
+      var dropdownOption = this.attribute.dropdown_options[record];
+
+      if (!lodash_isNil__WEBPACK_IMPORTED_MODULE_0___default()(dropdownOption)) {
+        var filename = dropdownOption.path.replace(/^.*[\\\/]/, '');
+        return [{
+          uid: dropdownOption.id,
+          name: filename,
+          status: 'done',
+          url: '/storage/' + dropdownOption.path
+        }];
+      }
+    },
+    dropdownOptionDisplayTextName: function dropdownOptionDisplayTextName(index) {
+      return 'dropdown_option[' + index + '][display_text]';
     },
     dropdown_options_image: function dropdown_options_image(index) {
       return 'dropdown_option_image[' + index + ']';
@@ -68219,7 +68254,18 @@ var id = 0;
   mounted: function mounted() {
     var _this = this;
 
+    this.headers = {
+      'X-CSRF-TOKEN': document.head.querySelector('meta[name="csrf-token"]').content
+    };
+
     if (!lodash_isNil__WEBPACK_IMPORTED_MODULE_0___default()(this.attribute)) {
+      this.display_as = this.attribute.display_as;
+      this.fields.forEach(function (field) {
+        _this.attributeForm.getFieldDecorator(field, {
+          initialValue: _this.attribute[field]
+        });
+      });
+
       if (this.attribute.dropdown_options.length > 0) {
         this.attribute.dropdown_options.forEach(function (element) {
           _this.dropdownOptions.push(element.id);
@@ -68619,6 +68665,7 @@ var columns = [{
       productForm: this.$form.createForm(this),
       variationForm: this.$form.createForm(this),
       type: null,
+      headers: {},
       description: null,
       status: 0,
       track_stock: 0,
@@ -68627,12 +68674,15 @@ var columns = [{
       property: {},
       productImages: [],
       attributeIds: [],
+      variationUploadImagePath: '',
+      variationImageList: {},
       columns: columns,
       variationModelVisible: false,
       variationFields: ['id', 'name', 'slug', 'barcode', 'sku', 'qty', 'price', 'weight', 'length', 'width', 'height']
     };
   },
   methods: {
+    handleUploadImageChange: function handleUploadImageChange() {},
     clickVariationSave: function clickVariationSave(e) {
       var _this = this;
 
@@ -68669,6 +68719,7 @@ var columns = [{
         }
       });
     },
+    getVariationUploadAction: function getVariationUploadAction() {},
     showVariationModel: function showVariationModel(model) {
       var _this2 = this;
 
@@ -68679,6 +68730,14 @@ var columns = [{
           initialValue: variationModel[field]
         });
       });
+      this.variationUploadImagePath = this.baseUrl + '/product-image/' + variationModel.id + '/upload';
+      var fileName = variationModel.images[0].path.replace(/^.*[\\\/]/, '');
+      this.variationImageList = [{
+        uid: variationModel.images[0].id,
+        name: fileName,
+        status: 'done',
+        url: '/storage/' + variationModel.images[0].path
+      }];
     },
     handleSubmit: function handleSubmit(e) {
       this.productForm.validateFields(function (err, values) {
@@ -68772,6 +68831,10 @@ var columns = [{
   },
   mounted: function mounted() {
     var _this3 = this;
+
+    this.headers = {
+      'X-CSRF-TOKEN': document.head.querySelector('meta[name="csrf-token"]').content
+    };
 
     if (!lodash_isNil__WEBPACK_IMPORTED_MODULE_0___default()(this.product)) {
       this.type = this.product.type;
@@ -69571,6 +69634,9 @@ var columns = [{
     shippingLabelOrderAction: function shippingLabelOrderAction(record) {
       return this.baseUrl + '/order-shipping-label/' + record.id;
     },
+    orderShowAction: function orderShowAction(record) {
+      return this.baseUrl + '/order/' + record.id;
+    },
     onChangeStatus: function onChangeStatus(record) {
       var data = {
         order_status_id: this.changeStatusId
@@ -69806,7 +69872,7 @@ __webpack_require__.r(__webpack_exports__);
     cancelAdminUser: function cancelAdminUser() {
       window.location = this.baseUrl + '/admin-user';
     },
-    handleUploadImageChangex: function handleUploadImageChangex(info) {
+    handleUploadImageChange: function handleUploadImageChange(info) {
       if (info.file.status == "done") {
         this.image_path = info.file.response.path;
       }

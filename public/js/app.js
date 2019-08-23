@@ -66454,9 +66454,6 @@ __webpack_require__.r(__webpack_exports__);
   props: ['menus'],
   data: function data() {
     return {};
-  },
-  mounted: function mounted() {
-    console.log(this.menus);
   }
 });
 
@@ -66670,28 +66667,50 @@ __webpack_require__.r(__webpack_exports__);
       qty: 1,
       attributes: {},
       price: 0,
-      productQty: 0
+      productQty: 0,
+      productMainImage: ''
     };
   },
   methods: {
     changeQty: function changeQty(value) {
       this.qty = value;
     },
-    changeAttributeVariable: function changeAttributeVariable(value, $event) {
-      var variableProduct = JSON.parse($event.data.attrs['data-product']);
+    changeAttributeVariable: function changeAttributeVariable(value) {
+      var _this = this;
+
+      var variableProduct = {};
+
+      if (!lodash_isNil__WEBPACK_IMPORTED_MODULE_0___default()(value.target.value)) {
+        variableProduct = JSON.parse(value.target.value);
+      } else {
+        variableProduct = value;
+      }
+
       this.price = variableProduct['price'];
       this.productQty = variableProduct['qty'];
+      variableProduct.images.forEach(function (image) {
+        if (!lodash_isNil__WEBPACK_IMPORTED_MODULE_0___default()(image.is_main_image) && image.is_main_image == 1) {
+          _this.productMainImage = '/storage/' + image.path;
+        }
+      });
 
       if (lodash_isNil__WEBPACK_IMPORTED_MODULE_0___default()(this.attributes['attribute_product_value_id'])) {
         this.attributes['attribute_product_value_id'] = [];
       }
 
-      this.attributes['attribute_product_value_id'].push(value);
+      this.attributes['attribute_product_value_id'] = variableProduct.id;
     }
   },
   mounted: function mounted() {
+    var _this2 = this;
+
     this.price = this.product['price'];
     this.productQty = this.product['qty'];
+    this.product.images.forEach(function (image) {
+      if (!lodash_isNil__WEBPACK_IMPORTED_MODULE_0___default()(image.is_main_image) && image.is_main_image == 1) {
+        _this2.productMainImage = '/storage/' + image.path;
+      }
+    });
   }
 });
 
