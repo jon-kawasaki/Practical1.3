@@ -69615,7 +69615,9 @@ var columns = [{
   data: function data() {
     return {
       columns: columns,
-      changeStatusId: null
+      changeStatusId: null,
+      track_code: '',
+      track_code_modal_visibility: false
     };
   },
   methods: {
@@ -69636,6 +69638,16 @@ var columns = [{
     },
     orderShowAction: function orderShowAction(record) {
       return this.baseUrl + '/order/' + record.id;
+    },
+    handleTrackCodeOk: function handleTrackCodeOk(e) {
+      this.track_code_modal_visibility = false;
+    },
+    addTrackingCodeMenuClick: function addTrackingCodeMenuClick(e) {
+      e.preventDefault();
+      this.track_code_modal_visibility = true;
+    },
+    handleTrackCodeCancel: function handleTrackCodeCancel() {
+      this.track_code_modal_visibility = false;
     },
     onChangeStatus: function onChangeStatus(record) {
       var data = {
