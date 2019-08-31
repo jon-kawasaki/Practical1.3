@@ -66454,9 +66454,6 @@ __webpack_require__.r(__webpack_exports__);
   props: ['menus'],
   data: function data() {
     return {};
-  },
-  mounted: function mounted() {
-    console.log(this.menus);
   }
 });
 
@@ -66566,14 +66563,21 @@ __webpack_require__.r(__webpack_exports__);
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
+/* harmony import */ var lodash_isNil__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! lodash/isNil */ "./node_modules/lodash/isNil.js");
+/* harmony import */ var lodash_isNil__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(lodash_isNil__WEBPACK_IMPORTED_MODULE_0__);
+
 /* harmony default export */ __webpack_exports__["default"] = ({
-  props: ['items'],
+  props: ['items', 'addresses'],
   data: function data() {
     return {
       form: this.$form.createForm(this),
       submitStatus: false,
-      newAccount: false,
+      newAccount: true,
       useDifferentBillingAddress: false,
+      billingAddresses: [],
+      shippingAddresses: [],
+      selectedShippingAddress: null,
+      selectedBillingAddress: null,
       paymentOption: '',
       shippingOption: '',
       shippingCountry: 0,
@@ -66595,7 +66599,9 @@ __webpack_require__.r(__webpack_exports__);
     shippingCountryOptionChange: function shippingCountryOptionChange(val) {
       this.shippingCountry = val;
     },
-    billingCountryOptionChange: function billingCountryOptionChange(val) {},
+    billingCountryOptionChange: function billingCountryOptionChange(val) {
+      this.billingCountry = val;
+    },
     newAccountSwitchChange: function newAccountSwitchChange(val) {
       this.newAccount = val;
     },
@@ -66607,6 +66613,35 @@ __webpack_require__.r(__webpack_exports__);
     },
     handleShippingChange: function handleShippingChange(e, val) {
       this.shippingOption = val;
+    },
+    changeSelectedShippingAddress: function changeSelectedShippingAddress(val) {
+      this.selectedShippingAddress = this.shippingAddresses[val];
+    },
+    changeSelectedBillingAddress: function changeSelectedBillingAddress(val) {
+      this.selectedBillingAddress = this.billingAddresses[val];
+    }
+  },
+  mounted: function mounted() {
+    var _this2 = this;
+
+    if (!lodash_isNil__WEBPACK_IMPORTED_MODULE_0___default()(this.addresses)) {
+      this.addresses.forEach(function (address) {
+        if (address.type === 'SHIPPING') {
+          _this2.shippingAddresses.push(address);
+
+          if (lodash_isNil__WEBPACK_IMPORTED_MODULE_0___default()(_this2.selectedShippingAddress)) {
+            _this2.selectedShippingAddress = address;
+          }
+        }
+
+        if (address.type === 'BILLING') {
+          _this2.billingAddresses.push(address);
+
+          if (lodash_isNil__WEBPACK_IMPORTED_MODULE_0___default()(_this2.selectedBillingAddress)) {
+            _this2.selectedBillingAddress = address;
+          }
+        }
+      });
     }
   }
 });
@@ -66624,36 +66659,91 @@ __webpack_require__.r(__webpack_exports__);
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var lodash_isNil__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! lodash/isNil */ "./node_modules/lodash/isNil.js");
 /* harmony import */ var lodash_isNil__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(lodash_isNil__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var lodash_isEqual__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! lodash/isEqual */ "./node_modules/lodash/isEqual.js");
+/* harmony import */ var lodash_isEqual__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(lodash_isEqual__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var os__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! os */ "./node_modules/os-browserify/browser.js");
+/* harmony import */ var os__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(os__WEBPACK_IMPORTED_MODULE_2__);
+
+
 
 /* harmony default export */ __webpack_exports__["default"] = ({
-  props: ['product'],
+  props: ['product', 'variations'],
   data: function data() {
     return {
       qty: 1,
       attributes: {},
       price: 0,
-      productQty: 0
+      productQty: 0,
+      productMainImage: '',
+      selectedAttributes: {}
     };
   },
   methods: {
     changeQty: function changeQty(value) {
       this.qty = value;
     },
-    changeAttributeVariable: function changeAttributeVariable(value, $event) {
-      var variableProduct = JSON.parse($event.data.attrs['data-product']);
-      this.price = variableProduct['price'];
-      this.productQty = variableProduct['qty'];
+    attributeDropdownOption: function attributeDropdownOption(val) {
+      console.log(val);
+      return 'attribute_dropdown_option_' + val;
+    },
+    checkIfSameVariation: function checkIfSameVariation(variations) {
+      var comparableVariation = {};
+      variations.forEach(function (variation) {
+        if (lodash_isNil__WEBPACK_IMPORTED_MODULE_0___default()(comparableVariation[variation['attribute_id']])) {
+          comparableVariation[variation['attribute_id']] = {};
+        }
 
-      if (lodash_isNil__WEBPACK_IMPORTED_MODULE_0___default()(this.attributes['attribute_value_id'])) {
-        this.attributes['attribute_value_id'] = [];
+        comparableVariation[variation.attribute_id] = variation.attribute_dropdown_option_id;
+      });
+      return lodash_isEqual__WEBPACK_IMPORTED_MODULE_1___default()(comparableVariation, this.selectedAttributes);
+    },
+    changeAttributeVariable: function changeAttributeVariable(value) {
+      var _this = this;
+
+      var attributeValue = JSON.parse(value);
+      var attributeRef = this.$refs['attribute-' + attributeValue.attribute_id];
+      var attributeLength = JSON.parse(attributeRef.$attrs['data-attribute-length']);
+      var app = this;
+      this.selectedAttributes[attributeValue['attribute_id']] = attributeValue['attribute_dropdown_option_id'];
+      var selectedVariationId = null;
+      var selectedVariation = null;
+
+      if (Object.keys(this.selectedAttributes).length === attributeLength) {
+        Object.keys(app.variations).forEach(function (key) {
+          var variation = app.variations[key];
+          var result = app.checkIfSameVariation(variation);
+
+          if (result) {
+            selectedVariationId = key;
+            selectedVariation = variation[0].variation;
+          }
+        });
+        this.price = selectedVariation.price;
+        this.productQty = selectedVariation['qty'];
+        selectedVariation.images.forEach(function (image) {
+          if (!lodash_isNil__WEBPACK_IMPORTED_MODULE_0___default()(image.is_main_image) && image.is_main_image == 1) {
+            _this.productMainImage = '/storage/' + image.path;
+          }
+        });
+
+        if (lodash_isNil__WEBPACK_IMPORTED_MODULE_0___default()(this.attributes['attribute_product_value_id'])) {
+          this.attributes['attribute_product_value_id'] = [];
+        }
+
+        this.attributes['attribute_product_value_id'] = selectedVariation.id;
       }
-
-      this.attributes['attribute_value_id'].push(value);
     }
   },
   mounted: function mounted() {
+    var _this2 = this;
+
     this.price = this.product['price'];
     this.productQty = this.product['qty'];
+    this.product.images.forEach(function (image) {
+      if (!lodash_isNil__WEBPACK_IMPORTED_MODULE_0___default()(image.is_main_image) && image.is_main_image == 1) {
+        _this2.productMainImage = '/storage/' + image.path;
+      }
+    });
   }
 });
 
@@ -80745,6 +80835,52 @@ var isBuffer = nativeIsBuffer || stubFalse;
 module.exports = isBuffer;
 
 /* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./../webpack/buildin/module.js */ "./node_modules/webpack/buildin/module.js")(module)))
+
+/***/ }),
+
+/***/ "./node_modules/lodash/isEqual.js":
+/*!****************************************!*\
+  !*** ./node_modules/lodash/isEqual.js ***!
+  \****************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+var baseIsEqual = __webpack_require__(/*! ./_baseIsEqual */ "./node_modules/lodash/_baseIsEqual.js");
+
+/**
+ * Performs a deep comparison between two values to determine if they are
+ * equivalent.
+ *
+ * **Note:** This method supports comparing arrays, array buffers, booleans,
+ * date objects, error objects, maps, numbers, `Object` objects, regexes,
+ * sets, strings, symbols, and typed arrays. `Object` objects are compared
+ * by their own, not inherited, enumerable properties. Functions and DOM
+ * nodes are compared by strict equality, i.e. `===`.
+ *
+ * @static
+ * @memberOf _
+ * @since 0.1.0
+ * @category Lang
+ * @param {*} value The value to compare.
+ * @param {*} other The other value to compare.
+ * @returns {boolean} Returns `true` if the values are equivalent, else `false`.
+ * @example
+ *
+ * var object = { 'a': 1 };
+ * var other = { 'a': 1 };
+ *
+ * _.isEqual(object, other);
+ * // => true
+ *
+ * object === other;
+ * // => false
+ */
+function isEqual(value, other) {
+  return baseIsEqual(value, other);
+}
+
+module.exports = isEqual;
+
 
 /***/ }),
 
@@ -99893,6 +100029,66 @@ function omit(obj, fields) {
 }
 
 /* harmony default export */ __webpack_exports__["default"] = (omit);
+
+/***/ }),
+
+/***/ "./node_modules/os-browserify/browser.js":
+/*!***********************************************!*\
+  !*** ./node_modules/os-browserify/browser.js ***!
+  \***********************************************/
+/*! no static exports found */
+/***/ (function(module, exports) {
+
+exports.endianness = function () { return 'LE' };
+
+exports.hostname = function () {
+    if (typeof location !== 'undefined') {
+        return location.hostname
+    }
+    else return '';
+};
+
+exports.loadavg = function () { return [] };
+
+exports.uptime = function () { return 0 };
+
+exports.freemem = function () {
+    return Number.MAX_VALUE;
+};
+
+exports.totalmem = function () {
+    return Number.MAX_VALUE;
+};
+
+exports.cpus = function () { return [] };
+
+exports.type = function () { return 'Browser' };
+
+exports.release = function () {
+    if (typeof navigator !== 'undefined') {
+        return navigator.appVersion;
+    }
+    return '';
+};
+
+exports.networkInterfaces
+= exports.getNetworkInterfaces
+= function () { return {} };
+
+exports.arch = function () { return 'javascript' };
+
+exports.platform = function () { return 'browser' };
+
+exports.tmpdir = exports.tmpDir = function () {
+    return '/tmp';
+};
+
+exports.EOL = '\n';
+
+exports.homedir = function () {
+	return '/'
+};
+
 
 /***/ }),
 
