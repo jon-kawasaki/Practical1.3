@@ -131,8 +131,25 @@ __webpack_require__.r(__webpack_exports__);
 //
 //
 //
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 /* harmony default export */ __webpack_exports__["default"] = ({
-  props: ['saveReviewUrl', 'productId'],
+  props: ['saveReviewUrl', 'productId', 'reviews'],
   data: function data() {
     return {
       token: null,
@@ -169,8 +186,66 @@ var render = function() {
       _vm._v(" "),
       _c(
         "a-tabs",
-        { attrs: { "default-active-key": "a.review.save" } },
+        { attrs: { "default-active-key": "a.review.list" } },
         [
+          _c(
+            "a-tab-pane",
+            { key: "a.review.list", attrs: { tab: "Reviews" } },
+            _vm._l(_vm.reviews, function(review, index) {
+              return _c("div", { key: index }, [
+                _c(
+                  "div",
+                  { staticClass: "review" },
+                  [
+                    _c(
+                      "a-row",
+                      { attrs: { gutter: 30 } },
+                      [
+                        _c(
+                          "a-col",
+                          { attrs: { span: 6 } },
+                          [
+                            _c(
+                              "p",
+                              [
+                                _vm._v(
+                                  "\n                  " +
+                                    _vm._s(review.name) +
+                                    "\n                  "
+                                ),
+                                _c("a-avatar", {
+                                  attrs: { size: 32, icon: "user" }
+                                })
+                              ],
+                              1
+                            ),
+                            _vm._v(" "),
+                            _c("a-rate", {
+                              attrs: {
+                                "default-value": review.star,
+                                name: "star"
+                              }
+                            })
+                          ],
+                          1
+                        ),
+                        _vm._v(" "),
+                        _c("a-col", { attrs: { span: 18 } }, [
+                          _c("p", [_vm._v(_vm._s(review.content))])
+                        ])
+                      ],
+                      1
+                    ),
+                    _vm._v(" "),
+                    _c("a-divider")
+                  ],
+                  1
+                )
+              ])
+            }),
+            0
+          ),
+          _vm._v(" "),
           _c(
             "a-tab-pane",
             {
@@ -271,12 +346,6 @@ var render = function() {
                 1
               )
             ]
-          ),
-          _vm._v(" "),
-          _c(
-            "a-tab-pane",
-            { key: "a.review.list", attrs: { tab: "Reviews" } },
-            [_vm._v("\n        Content of Tab Pane 1\n      ")]
           )
         ],
         1
