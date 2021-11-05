@@ -134,8 +134,8 @@
           <div class="mt-7">
             <div class="flex justify-center items-center">
               <label class="mr-2">Don't have an account with us?</label>
-              <a
-                href="#"
+              <router-link
+                :to="{name: 'auth.register'}"
                 class="
                   text-blue-500
                   transition
@@ -146,7 +146,7 @@
                 "
               >
                 Register
-              </a>
+              </router-link>
             </div>
           </div>
         </form>
