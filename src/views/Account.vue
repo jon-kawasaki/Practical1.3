@@ -17,7 +17,7 @@
               <nav class="">
                 <ul class="block text-center">
                   <li class="py-3 border-b block">
-                    <a class="py-3" href="#"> Profile </a>
+                    <router-link :to="{name: 'account.edit'}" class="py-3">Edit Profile </router-link>
                   </li>
                   <li class="py-3 border-b block">
                     <a class="py-3" href="#"> Addresses </a>
