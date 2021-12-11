@@ -20,8 +20,10 @@
                     <router-link :to="{name: 'account.edit'}" class="py-3">Edit Profile </router-link>
                   </li>
                   <li class="py-3 border-b block">
-                    <a class="py-3" href="#"> Addresses </a>
-                  </li>
+                      <router-link :to="{name: 'address.index'}" class="py-3">
+                          Addresses
+                      </router-link>
+                    </li>
                   <li class="py-3 border-b block">
                     <a class="py-3" href="#"> Orders </a>
                   </li>
