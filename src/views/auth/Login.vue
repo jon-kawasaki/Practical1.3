@@ -34,12 +34,11 @@
 
           <div class="mt-7 flex">
             <div class="w-full text-right">
-              <a
+              <router-link :to=" {name: 'auth.forgot.password' }"
                 class="underline text-sm text-gray-600 hover:text-gray-900"
-                href="#"
               >
                 {{ t('forgot_your_password') }}
-              </a>
+              </router-link>
             </div>
           </div>
 
